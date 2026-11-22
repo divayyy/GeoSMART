@@ -12,9 +12,11 @@
 <style>
 *{box-sizing:border-box;font-family:'Urbanist','Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:linear-gradient(rgba(255,255,255,.93),rgba(240,249,255,.93)),url('assets/images/bgkubika4.png') center/cover fixed;background-color:#f0f9ff;color:#1e2937;overflow-x:hidden;line-height:1.7}
-header{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 4px 15px rgba(15,23,42,.06);border-bottom:1px solid #fde68a;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 4px 15px rgba(15,23,42,.06);border-bottom:1px solid #fde68a;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:1000}
 header h1{margin:0;font-size:20px;font-weight:800;color:#b91c1c}
 .back-btn{color:#b45309;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:10px;background:#fefce8;border:1px solid #fde047}
+.tujuan-btn{background:#fff;color:#b45309;border:1px solid #fcd34d;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.tujuan-btn:hover{background:#f59e0b;color:#fff;border-color:#f59e0b}
 .wrap{max-width:1150px;margin:auto;padding:28px 15px 50px}
 .section{background:#fff;border-radius:20px;padding:25px;margin-bottom:26px;border:1px solid #e2e8f0;box-shadow:0 12px 25px rgba(15,23,42,.06)}
 h2{font-size:1.6rem;font-weight:800;color:#b91c1c;margin:0 0 14px}
@@ -32,7 +34,7 @@ model-viewer{width:100%;height:420px;background:radial-gradient(circle,#fff,#f1f
 .tab-menu button.active{background:#f59e0b;color:#fff;border-color:#f59e0b}
 .tab-content{display:none}.tab-content.active{display:block;animation:fi .4s ease}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.iframe-wrapper{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:14px}
+.iframe-wrapper{position:relative;width:100%;padding-bottom:65%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:14px}
 .iframe-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid #93c5fd;border-radius:10px;font-size:15px;resize:vertical;margin:6px 0 10px}
 label{font-weight:600;color:#475569}
@@ -46,6 +48,14 @@ label{font-weight:600;color:#475569}
 .soal h4{margin:0 0 6px;color:#b45309;font-size:1.1rem}
 .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px;margin-left:6px;vertical-align:middle}
 .tag.hots{background:#7c3aed;color:#fff}
+.tag.tp{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;margin-left:0;margin-right:6px}
+.tag.i1{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;margin-left:0;margin-right:6px}
+.tag.i2{background:#dcfce7;color:#166534;border:1px solid #86efac;margin-left:0;margin-right:6px}
+.tag.i3{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;margin-left:0;margin-right:6px}
+.tag.c2{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;margin-left:0;margin-right:6px}
+.tag.c3{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;margin-left:0;margin-right:6px}
+.tag.c4{background:#ffedd5;color:#9a3412;border:1px solid #fdba74;margin-left:0;margin-right:6px}
+.tag.c5{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;margin-left:0;margin-right:6px}
 .pemb{background:rgba(16,185,129,.08);border:2px solid #10b981;border-radius:12px;padding:12px 16px;margin-top:12px}
 .pemb[hidden]{display:none}
 .msg{color:#dc2626;font-size:.9rem;font-weight:600;min-height:20px}
@@ -54,26 +64,228 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 .d-head{background:#fefce8;padding:16px 22px;border-bottom:1px solid #fde68a}
 .d-head h3{margin:0}.d-body{padding:16px 22px 20px}
 .d-foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-@media(max-width:768px){model-viewer{height:300px}h2{font-size:1.35rem}.iframe-wrapper{aspect-ratio:4/5}header h1{font-size:16px}}
-/* TAMPILAN HP */
+
+/* modal tujuan pembelajaran */
+.modal-tujuan{width:min(720px,calc(100% - 28px))}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:#fefce8;padding:16px 22px;border-bottom:1px solid #fde68a;position:sticky;top:0}
+.modal-head h2{margin:0;font-size:1.35rem}
+.modal-head p{margin:2px 0 0;color:#64748b;font-size:.9rem}
+.modal-close{background:#fff;border:2px solid #fcd34d;color:#b45309;border-radius:10px;width:38px;height:38px;cursor:pointer}
+.modal-body{padding:16px 22px 22px}
+.cp-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:12px 16px}
+.cp-box ul{margin:6px 0;padding-left:20px}
+.intro{font-weight:700;color:#b45309;margin:16px 0 8px}
+.tujuan-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tujuan-list li{display:flex;gap:12px;background:#fefce8;border:1px solid #fde68a;border-radius:14px;padding:12px 14px}
+.tujuan-list .ikon{flex:0 0 38px;height:38px;border-radius:50%;background:#f59e0b;color:#fff;display:flex;align-items:center;justify-content:center}
+.tujuan-list strong{display:block;color:#b45309}
+.modal-body .sub-judul{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:1.05rem;font-weight:800;color:#b45309}
+.modal-body .sub-judul:first-child{margin-top:2px}
+.modal-body .sub-huruf{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#b45309;color:#fff;font-size:.85rem;flex-shrink:0}
+.modal-body .sumber{display:block;margin-top:8px;color:#64748b;font-size:.8rem;line-height:1.4}
+.modal-body .capai-wrap{overflow-x:auto;border:1px solid #fde68a;border-radius:12px}
+.modal-body .capai-tabel{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.4}
+.modal-body .capai-tabel th{background:#fefce8;color:#b45309;text-align:left;padding:8px 10px;white-space:nowrap}
+.modal-body .capai-tabel td{padding:8px 10px;border-top:1px solid #fde68a;vertical-align:top}
+.modal-body .capai-tabel td:first-child{font-weight:700;white-space:nowrap}
+
+/* tabel */
+.tb{width:100%;max-width:420px;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+.tb th,.tb td{border:1px solid #fde68a;padding:6px 12px;text-align:left}
+.tb th{background:#fefce8;color:#b45309}
+.tb td.sorot{background:#fef3c7;font-weight:800}
+
+/* tab Titik Sudut */
+.svgbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;margin-bottom:14px}
+.svgbox svg{max-width:420px;width:100%;height:auto}
+.vtx{cursor:pointer;outline:none}
+.vtx circle{fill:#fff;stroke:#2563eb;stroke-width:2.5;transition:fill .2s}
+.vtx.on circle{fill:#f59e0b;stroke:#b45309}
+.vtx:focus-visible circle{stroke:#b91c1c;stroke-width:4}
+.vtx text{font-weight:800;font-size:16px;fill:#1e2937;pointer-events:none}
+
+@media(max-width:768px){model-viewer{height:300px}h2{font-size:1.35rem}.iframe-wrapper{padding-bottom:75%}header h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.jawab-detail{margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px}
+.jawab-detail summary{cursor:pointer;font-weight:700;color:#b45309}
+
+/* kanvas menyusun jaring-jaring balok di web */
+.kanvas-jaring{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+.jg-palet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.pk{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #fcd34d;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:13px;color:#1e2937}
+.pk .sw{display:inline-block;border:1.5px solid #b45309;flex-shrink:0}
+.pk.sel{border-color:#b91c1c;background:#fff7ed}
+.pk:disabled{opacity:.4;cursor:not-allowed}
+.pk:focus-visible{outline:3px solid #b91c1c;outline-offset:1px}
+.jg-pilih{font-size:.9rem;color:#475569;min-height:24px;margin-bottom:6px}
+.jg-scroll{overflow-x:auto}
+.jg-svg{display:block;margin:8px auto;width:100%;min-width:440px;max-width:640px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;touch-action:manipulation;cursor:pointer}
+.jg-svg:focus-visible{outline:3px solid #b91c1c;outline-offset:2px}
+.jg-hitung{font-weight:700;color:#475569}
+.jg-hasil{font-weight:700;min-height:48px;margin:8px 0}
+.jg-hasil.ok{color:#059669}.jg-hasil.no{color:#dc2626}
+.jg-aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* tabel isian */
+.tbl-aktif{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:12px 0}
+.tbl-aktif .scroll{overflow-x:auto}
+.tb-in{max-width:none;margin:0 0 8px}
+.tb-in th,.tb-in td{text-align:center;font-size:.9rem}
+.tb-in input{width:76px;padding:5px 6px;border:2px solid #93c5fd;border-radius:8px;font:inherit;text-align:center}
+.tb-in input.ok{border-color:#10b981;background:#ecfdf5}
+.tb-in input.no{border-color:#ef4444;background:#fef2f2}
+.vs-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;margin:12px 0}
+.vs-grid{display:grid;gap:2px;justify-content:center;margin:10px auto}
+.vs-grid span{width:22px;height:22px;background:#fde68a;border:1px solid #b45309;border-radius:3px}
+.vs-box input[type=range]{width:min(220px,90%)}
+.vs-ctrl,.nm-ctrl{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:8px}
+.nm-ctrl{justify-content:flex-start}
+.konsep{border:1px solid #bfdbfe;border-radius:14px;padding:12px 16px;margin-bottom:12px;background:#fff}
+.konsep p{margin:0 0 4px}
+.hub{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:12px 18px;margin-top:14px}
+.hub ul,.kes ul{margin:6px 0 0;padding-left:20px}
+.kes{background:#ecfdf5;border:2px solid #10b981;border-radius:14px;padding:12px 18px;margin-top:14px}
+.why{background:#faf5ff;border-left:5px solid #7c3aed;border-radius:10px;padding:12px 16px;margin-top:12px}
+
+/* numerasi (tiga indikator) */
+.ind-card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:16px}
+.ind-card.c1{border-color:#93c5fd}.ind-card.c2{border-color:#86efac}.ind-card.c3{border-color:#d8b4fe}
+.ind-card h4{margin:0 0 6px;color:#1e2937}
+.ind-card ul{margin:6px 0 0;padding-left:20px;font-size:.93rem}
+.nm-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:12px 0;overflow-x:auto}
+.nm-box .tb{max-width:none}
+.nm-box input[type=range]{width:min(200px,90%)}
+
+/* AI scaffolding */
+.lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:8px 0 4px}
+.lvl button{padding:8px 6px;border-radius:10px;border:2px solid #fcd34d;background:#fff;color:#b45309;font-weight:700;font-size:13px;cursor:pointer;line-height:1.3}
+.lvl button.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.lvl button:focus-visible{outline:3px solid #b91c1c;outline-offset:1px}
+.lvl-d{margin:0 0 8px;font-size:.88rem;color:#64748b}
+#aiPromptBox textarea{min-height:90px;font-size:13px;background:#f8fafc}
+#aiPromptBox[hidden]{display:none}
+
+/* ===== TAMPILAN HP (target sentuh min. 44px, tab bisa digeser) ===== */
+.tujuan-btn{padding:8px 12px;min-height:44px}
+.tujuan-btn:hover{background:#fff;color:#b45309;border-color:#fcd34d}
+.modal-close{width:44px;height:44px;flex:0 0 44px}
+.iframe-wrapper{height:auto;padding-bottom:0;aspect-ratio:4/5}
 textarea{font-size:16px}
+#aiPromptBox textarea{font-size:16px}
 .btn{min-height:44px}
 .opt{min-height:44px;flex:1 1 30%}
 .tab-menu{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
 .tab-menu button{white-space:nowrap;min-height:44px}
 .wrap{padding:16px 10px 40px}
 .section{padding:18px;border-radius:16px;margin-bottom:18px}
-header{padding:12px 4%}
+header{padding:12px 4%;gap:8px}
 dialog{width:calc(100% - 16px)}
 .d-foot .btn{flex:1 1 100%}
+.jawab-detail summary{min-height:44px;display:flex;align-items:center}
+.kanvas-jaring{padding:12px}
+.pk{min-height:44px}
+.jg-svg{min-width:0}
+.jg-aksi .btn{flex:1 1 30%}
+.lvl button{min-height:44px}
+.tb-in input{min-height:40px}
 </style>
 </head>
 <body>
 
 <header>
   <a href="balookhp.html" class="back-btn">⬅ Kembali</a>
-  <h1>🧊 Balok - GeoSMART</h1>
+  <h1>🏠 Balok - GeoSMART</h1>
+  <button type="button" class="tujuan-btn" id="btnBukaTujuan" aria-label="Tujuan pembelajaran"><i class="fa-solid fa-bullseye"></i> Tujuan</button>
 </header>
+
+<!-- Modal Tujuan & Capaian Pembelajaran -->
+<dialog class="modal-tujuan" id="modalTujuan" aria-labelledby="judulTujuan">
+    <div class="modal-head">
+        <div>
+            <h2 id="judulTujuan">Tujuan &amp; Capaian Pembelajaran</h2>
+            <p>Bangun Ruang Balok &middot; Fase D, Kelas IX</p>
+        </div>
+        <button type="button" class="modal-close" id="btnTutupTujuan" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <h3 class="sub-judul"><span class="sub-huruf">A</span> Tujuan Pembelajaran (TP)</h3>
+        <p class="intro">Setelah belajar dengan GeoSMART, kamu diharapkan mampu:</p>
+        <ul class="tujuan-list">
+            <li>
+                <span class="ikon"><i class="fa-solid fa-cube"></i></span>
+                <div>
+                    <strong>TP 1. Menjelaskan pengertian dan unsur-unsur balok</strong>
+                    Menjelaskan balok sebagai benda yang dibatasi enam persegi panjang (sisi yang berhadapan berukuran sama), serta menyebutkan dan menunjuk sisi (6), rusuk (12), dan titik sudut (8).
+                </div>
+            </li>
+            <li>
+                <span class="ikon"><i class="fa-solid fa-draw-polygon"></i></span>
+                <div>
+                    <strong>TP 2. Menjelaskan garis dan bidang istimewa</strong>
+                    Mengenali diagonal sisi, diagonal ruang, dan bidang diagonal pada balok.
+                </div>
+            </li>
+            <li>
+                <span class="ikon"><i class="fa-solid fa-shapes"></i></span>
+                <div>
+                    <strong>TP 3. Menjelaskan bentuk jaring-jaring balok dan membuat balok dari jaring-jaringnya</strong>
+                    Menentukan apakah suatu rangkaian persegi panjang dapat dilipat menjadi balok, lalu menamai titik sudutnya.
+                </div>
+            </li>
+            <li>
+                <span class="ikon"><i class="fa-solid fa-vector-square"></i></span>
+                <div>
+                    <strong>TP 4. Menentukan rumus luas permukaan balok</strong>
+                    Menurunkan L = 2(p&times;l + p&times;t + l&times;t) dari jumlah luas enam persegi panjang pada jaring-jaring balok.
+                </div>
+            </li>
+            <li>
+                <span class="ikon"><i class="fa-solid fa-calculator"></i></span>
+                <div>
+                    <strong>TP 5. Menentukan rumus volume balok</strong>
+                    Menunjukkan bahwa V = p &times; l &times; t melalui susunan kubus satuan.
+                </div>
+            </li>
+            <li>
+                <span class="ikon"><i class="fa-solid fa-lightbulb"></i></span>
+                <div>
+                    <strong>TP 6. Menyelesaikan masalah kontekstual luas permukaan dan volume balok</strong>
+                    Menggunakan angka dan simbol, menganalisis informasi (teks, gambar, tabel), dan menafsirkan hasil untuk memprediksi dan mengambil keputusan pada masalah luas permukaan dan volume balok dalam kehidupan sehari-hari, termasuk konversi satuan.
+                </div>
+            </li>
+        </ul>
+        <small class="sumber">Tujuan diadaptasi dari buku Matematika untuk SMP/MTs Kelas IX (Budhi dkk., 2025), Bab 3 Bangun Ruang.</small>
+
+        <h3 class="sub-judul"><span class="sub-huruf">B</span> Capaian Pembelajaran (CP) Fase D</h3>
+        <div class="cp-box">
+            <ul>
+                <li><b>Geometri:</b> membuat jaring-jaring bangun ruang dan membuat bangun ruang dari jaring-jaringnya.</li>
+                <li><b>Pengukuran:</b> menjelaskan cara menentukan luas permukaan dan volume bangun ruang serta menyelesaikan masalah yang terkait.</li>
+            </ul>
+            <small class="sumber">Sumber: Panduan Mata Pelajaran Matematika Fase D (Setiyani dkk., 2025). Halaman ini membahas bangun ruang balok sebagai bagian dari capaian tersebut.</small>
+        </div>
+
+        <h3 class="sub-judul"><span class="sub-huruf">C</span> Ketercapaian TP</h3>
+        <p class="intro">Setiap tujuan dapat kamu capai melalui bagian berikut pada halaman Materi &amp; Eksplorasi:</p>
+        <div class="capai-wrap"><table class="capai-tabel">
+            <thead><tr><th>TP</th><th>Isi tujuan</th><th>Bagian GeoSMART</th></tr></thead>
+            <tbody><tr><td>TP 1</td><td>Pengertian dan unsur balok</td><td>Pengertian; Nama Bagian-bagian Balok; Eksplorasi Unsur &amp; Jaring-jaring (Sisi, Rusuk, Titik Sudut); Latihan Pemahaman Konsep</td></tr><tr><td>TP 2</td><td>Garis dan bidang istimewa</td><td>Garis dan Bidang Istimewa; Eksplorasi (Diagonal Sisi, Diagonal Ruang, Bidang Diagonal); Latihan Pemahaman Konsep</td></tr><tr><td>TP 3</td><td>Jaring-jaring balok</td><td>Jaring-jaring Balok; Ayo Membuat Jaring-jaring Balok (Kegiatan 1 dan 2, termasuk menamai sisi dan titik sudut); Eksplorasi (Jaring-jaring); Latihan Pemahaman Konsep</td></tr><tr><td>TP 4</td><td>Rumus luas permukaan</td><td>Luas Permukaan dan Volume (bagian Luas Permukaan); Kegiatan 3 Menemukan Rumus Luas Permukaan; Latihan Pemahaman Konsep</td></tr><tr><td>TP 5</td><td>Rumus volume</td><td>Luas Permukaan dan Volume (bagian Volume); Kegiatan 4 Menyusun Kubus Satuan; Latihan Pemahaman Konsep</td></tr><tr><td>TP 6</td><td>Masalah kontekstual</td><td>Numerasi: Baca Tabel, Bandingkan, dan Putuskan (Kegiatan 5 dan 6); Balok di Sekitar Kita; Latihan Mandiri Numerasi Geometri</td></tr></tbody>
+        </table></div>
+        <small class="sumber">Soal HOTS &ldquo;Dua Kotak Kado&rdquo; dan &ldquo;Volume Sama, Luas Sama?&rdquo; juga melatih membandingkan bentuk balok berdasarkan luas permukaan dan volume.</small>
+
+        <h3 class="sub-judul"><span class="sub-huruf">D</span> Tiga Indikator Numerasi yang Dilatihkan</h3>
+        <p class="intro">Ketiga indikator ini muncul di materi, eksplorasi, latihan konsep, dan latihan mandiri (diberi label Indikator 1, 2, dan 3):</p>
+        <ul class="tujuan-list">
+            <li><span class="ikon"><i class="fa-solid fa-hashtag"></i></span><div><strong>Indikator 1. Menggunakan berbagai macam angka dan simbol matematika</strong>Mengidentifikasi informasi numerik, memakai ukuran panjang, luas, dan volume, menyusun model matematika (V atau L), lalu menghitung dengan satuan yang benar.</div></li>
+            <li><span class="ikon"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div><strong>Indikator 2. Menganalisis informasi dalam berbagai bentuk</strong>Membaca gambar bangun ruang dan model 3D, menginterpretasikan tabel ukuran balok, menghubungkan informasi visual dengan data numerik, serta membandingkan untuk menemukan hubungan matematis.</div></li>
+            <li><span class="ikon"><i class="fa-solid fa-flag-checkered"></i></span><div><strong>Indikator 3. Menafsirkan hasil analisis untuk memprediksi dan mengambil keputusan</strong>Menafsirkan hasil hitung, menganalisis pengaruh perubahan ukuran terhadap luas permukaan dan volume, membandingkan alternatif, memilih berdasarkan perhitungan, dan memberi alasan matematis.</div></li>
+        </ul>
+    </div>
+</dialog>
 
 <div class="wrap">
 
@@ -89,60 +301,90 @@ dialog{width:calc(100% - 16px)}
     <ol>
       <li><b>Baca</b> materi atau soal lebih dulu.</li>
       <li><b>Tulis</b> bagian yang belum kamu pahami (istilah, kalimat, atau simbol), atau tulis penyelesaianmu sendiri.</li>
-      <li><b>Tanya AI</b>, lalu jawab pertanyaan pemantik dari AI. Kamu akan diberi petunjuk, bukan jawaban akhir.</li>
+      <li><b>Tanya Gemini</b>, lalu jawab pertanyaan pemantik dari AI. Kamu akan diberi petunjuk, bukan jawaban akhir.</li>
     </ol>
   </div>
 </div>
 
 <div class="section">
-  <h2><i class="fa-solid fa-chart-simple"></i> Tiga Kemampuan Numerasi pada Balok</h2>
-  <p>Di GeoSMART kamu berlatih menggunakan <b>volume</b> dan <b>luas permukaan</b> balok untuk menyelesaikan masalah sehari-hari. Ada tiga kemampuan numerasi yang dilatih:</p>
+  <h2><i class="fa-solid fa-chart-simple"></i> Tiga Indikator Numerasi pada Balok</h2>
+  <p>GeoSMART bukan sekadar tempat menghafal rumus atau menghitung. Di setiap bagian (materi, eksplorasi, latihan konsep, dan latihan mandiri) kamu berlatih menggunakan <b>volume</b> dan <b>luas permukaan</b> balok untuk memahami dan memutuskan masalah sehari-hari. Carilah label <span class="tag i1">Indikator 1</span> <span class="tag i2">Indikator 2</span> <span class="tag i3">Indikator 3</span> pada halaman ini.</p>
   <div class="grid">
-    <div class="card"><h4>🔢 Menggunakan angka dan simbol</h4>Memilih rumus (V = p×l×t atau L = 2(pl + pt + lt)), memasukkan angka, dan menghitung dengan satuan yang benar.</div>
-    <div class="card"><h4>🔍 Menganalisis informasi</h4>Memilah informasi pada teks atau gambar: mana yang diketahui, mana yang ditanyakan, mana yang perlu disamakan satuannya atau tidak dipakai.</div>
-    <div class="card"><h4>💡 Menarik kesimpulan</h4>Menafsirkan hasil sesuai konteks: satuan, pembulatan, perbandingan, atau keputusan yang diambil.</div>
+    <div class="ind-card c1"><h4><span class="tag i1">Indikator 1</span>🔢 Angka dan simbol</h4>Menggunakan berbagai angka dan simbol matematika untuk menyelesaikan masalah sehari-hari.
+      <ul><li>Mengidentifikasi informasi numerik dari masalah</li><li>Menggunakan ukuran panjang, luas, dan volume</li><li>Memakai operasi dan simbol (V = p × l × t, L = 2(pl + pt + lt))</li><li>Menyusun model matematika</li><li>Menghitung dan menyelesaikan masalah kontekstual</li></ul></div>
+    <div class="ind-card c2"><h4><span class="tag i2">Indikator 2</span>🔍 Analisis informasi</h4>Menganalisis informasi dalam berbagai bentuk: gambar, tabel, model 3D, dan diagram.
+      <ul><li>Membaca informasi dari gambar bangun ruang</li><li>Menginterpretasikan tabel ukuran balok</li><li>Menganalisis informasi dari model 3D</li><li>Menghubungkan informasi visual dengan data numerik</li><li>Membandingkan dan menemukan hubungan matematis</li></ul></div>
+    <div class="ind-card c3"><h4><span class="tag i3">Indikator 3</span>💡 Menafsirkan &amp; memutuskan</h4>Menafsirkan hasil analisis untuk memprediksi dan mengambil keputusan.
+      <ul><li>Menafsirkan hasil perhitungan</li><li>Menganalisis pengaruh perubahan ukuran terhadap L dan V</li><li>Membandingkan alternatif penyelesaian</li><li>Menentukan pilihan berdasarkan hitungan</li><li>Menarik kesimpulan dengan alasan matematis</li></ul></div>
   </div>
+  <div class="contoh"><b>Di mana kamu melatihnya?</b> Materi (kotak <i>Numerasi</i> di tiap bagian) &rarr; Eksplorasi (Aktivitas Numerasi di tiap tab) &rarr; Kegiatan 5 dan 6 (baca tabel, prediksi, putuskan) &rarr; Latihan Pemahaman Konsep &rarr; Latihan Mandiri Numerasi Geometri (tiga langkah, tiap langkah satu indikator).</div>
 </div>
 
 <div class="section">
   <h2>🏠 Balok</h2>
 
-  <h3><i class="fa-solid fa-circle-info"></i> Pengertian</h3>
-  <p>Balok adalah benda yang dibatasi oleh <b>enam persegi panjang</b>, misalnya lemari. Persegi panjang bagian depan sama ukuran dengan bagian belakang, bagian kiri dengan kanan, dan bagian atas dengan bawah (alas).</p>
+  <h3><i class="fa-solid fa-circle-info"></i> Pengertian <span class="tag tp">TP 1</span></h3>
+  <p>Balok adalah benda yang dibatasi oleh <b>enam persegi panjang</b>, misalnya lemari. Persegi panjang bagian depan sama ukuran dengan bagian belakang, bagian kiri dengan kanan, dan bagian atas dengan bawah (alas). Jadi balok terdiri dari <b>tiga pasang</b> persegi panjang yang sama ukuran.</p>
   <p>Balok diberi nama sesuai titik sudutnya, misalnya <b>ABCD.EFGH</b> dengan ABCD sebagai alas dan EFGH sebagai bagian atas. Enam persegi panjang pada balok ABCD.EFGH adalah:</p>
-  <table style="width:100%;max-width:420px;border-collapse:collapse;margin:10px 0;font-size:.95rem">
-    <tr><th style="border:1px solid #fde68a;padding:6px 12px;text-align:left;background:#fefce8;color:#b45309">Bagian</th><th style="border:1px solid #fde68a;padding:6px 12px;text-align:left;background:#fefce8;color:#b45309">Persegi panjang</th></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Depan</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">ABFE</td></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Belakang</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">DCGH</td></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Kiri</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">DAEH</td></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Kanan</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">CBFG</td></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Atas</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">EFGH</td></tr>
-    <tr><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">Bawah (alas)</td><td style="border:1px solid #fde68a;padding:6px 12px;text-align:left">ABCD</td></tr>
+  <table class="tb">
+    <tr><th>Bagian</th><th>Persegi panjang</th></tr>
+    <tr><td>Depan</td><td>ABFE</td></tr>
+    <tr><td>Belakang</td><td>DCGH</td></tr>
+    <tr><td>Kiri</td><td>DAEH</td></tr>
+    <tr><td>Kanan</td><td>CBFG</td></tr>
+    <tr><td>Atas</td><td>EFGH</td></tr>
+    <tr><td>Bawah (alas)</td><td>ABCD</td></tr>
   </table>
   <p style="font-size:.9rem;color:#64748b;margin-top:0">Huruf pada nama sisi mengikuti keliling sisi tersebut dan boleh dimulai dari titik sudut mana saja.</p>
-  <button class="btn" onclick="bukaAI('materi','pengertian')">✨ Tanya GeoSMART AI</button>
+  <div class="contoh"><span class="tag i2">Indikator 2</span><b>Numerasi: hubungkan gambar dan angka.</b> Pada tabel di atas, setiap baris adalah satu persegi panjang pada gambar balok. Hitung banyak baris: ada 6, sama dengan banyak sisi balok. Pasangkan yang berhadapan: depan–belakang, kiri–kanan, atas–bawah, jadi ada 3 pasang. Putar model 3D di bagian atas dan cocokkan tiap nama sisi dengan posisinya.</div>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','pengertian')">✨ Tanya Gemini</button></p>
 
-  <h3><i class="fa-solid fa-cube"></i> Nama Bagian-bagian Balok</h3>
+  <h3><i class="fa-solid fa-cube"></i> Nama Bagian-bagian Balok <span class="tag tp">TP 1</span></h3>
   <div class="grid">
-    <div class="card"><h4>Sisi (bidang)</h4>Persegi panjang yang membatasi balok. Ada <b>6 sisi</b>.</div>
+    <div class="card"><h4>Sisi (bidang)</h4>Persegi panjang yang membatasi balok. Ada <b>6 sisi</b>, sisi yang berhadapan sama ukuran.</div>
     <div class="card"><h4>Rusuk</h4>Garis pembentuk sisi. Ada <b>12 rusuk</b> dalam 3 jenis, masing-masing 4 buah yang sejajar dan sama panjang:
       <br>• rusuk panjang: AB, DC, EF, HG
       <br>• rusuk lebar: AD, BC, EH, FG
       <br>• rusuk tinggi (tegak): AE, BF, CG, DH</div>
     <div class="card"><h4>Titik sudut</h4>Titik temu antarrusuk (tiga rusuk bertemu di setiap titik sudut). Ada <b>8 titik sudut</b>: A, B, C, D, E, F, G, H.</div>
   </div>
-  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','unsur')">✨ Tanya GeoSMART AI</button></p>
+  <div class="contoh"><span class="tag i1">Indikator 1</span><b>Numerasi: model matematika dari kerangka.</b> Ada 4 rusuk panjang (p), 4 rusuk lebar (l), dan 4 rusuk tinggi (t), jadi panjang kawat kerangka K = 4p + 4l + 4t = 4(p + l + t). Untuk p = 5 cm, l = 4 cm, t = 3 cm: K = 4 × (5 + 4 + 3) = 4 × 12 = 48 cm.</div>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','unsur')">✨ Tanya Gemini</button></p>
 
-  <h3><i class="fa-solid fa-slash"></i> Garis dan Bidang Istimewa</h3>
+  <h3><i class="fa-solid fa-slash"></i> Garis dan Bidang Istimewa <span class="tag tp">TP 2</span></h3>
   <div class="grid">
     <div class="card"><h4>Diagonal sisi</h4>Garis (bukan rusuk) yang menghubungkan dua titik sudut dalam satu sisi, contoh BG. Setiap sisi memiliki 2, sehingga seluruhnya ada <b>12</b>.</div>
-    <div class="card"><h4>Diagonal ruang</h4>Garis (bukan rusuk) yang menghubungkan dua titik sudut yang berhadapan, yaitu pada sisi yang berbeda dan tidak berada pada satu sisi yang sama, contoh EC. Ada <b>4</b>.</div>
+    <div class="card"><h4>Diagonal ruang</h4>Garis (bukan rusuk) yang menghubungkan dua titik sudut yang berhadapan, yaitu pada sisi yang berbeda dan tidak berada pada satu sisi yang sama, contoh EC. Ada <b>4</b>: AG, BH, CE, DF.</div>
     <div class="card"><h4>Bidang diagonal</h4>Bidang berbentuk persegi panjang yang melalui dua rusuk yang berhadapan, contoh DBFH. Pada bidang ini terdapat dua diagonal sisi (DB dan FH) dan dua diagonal ruang (DF dan BH). Ada <b>6</b>.</div>
   </div>
-  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','istimewa')">✨ Tanya GeoSMART AI</button></p>
+  <div class="info" style="margin-top:12px"><span class="tag i2">Indikator 2</span><b>Numerasi: tabel hubungan.</b> Baca tabel berikut, lalu cari hubungan antarbilangannya.
+    <table class="tb" style="background:#fff">
+      <tr><th>Unsur</th><th>Tiap satu sisi/bidang memuat</th><th>Banyak</th></tr>
+      <tr><td>Diagonal sisi</td><td>2 per sisi</td><td>6 × 2 = 12</td></tr>
+      <tr><td>Bidang diagonal</td><td>2 diagonal ruang per bidang</td><td>6 × 2 = 12 (tiap diagonal ruang terhitung 3 kali)</td></tr>
+      <tr><td>Diagonal ruang</td><td>&mdash;</td><td>12 ÷ 3 = 4</td></tr>
+    </table>
+    Perhatikan: banyaknya diagonal ruang dapat dihitung dari tabel, tidak harus dihafal.</div>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','istimewa')">✨ Tanya Gemini</button></p>
 
-  <h3><i class="fa-solid fa-shapes"></i> Jaring-jaring Balok</h3>
-  <p>Jaring-jaring adalah rangkaian persegi panjang yang diperoleh ketika balok dibuka, dan dapat dilipat kembali menjadi balok. Jaring-jaring balok terdiri dari <b>enam persegi panjang</b> (tiga pasang yang sama ukuran). Jika yang dibuat adalah kotak tanpa tutup, jaring-jaringnya terdiri dari lima persegi panjang.</p>
+  <div class="hub"><b>🔗 Hubungan antarkonsep</b>
+    <ul>
+      <li>Setiap sisi dibatasi 4 rusuk, tetapi satu rusuk dipakai bersama oleh 2 sisi. Jadi banyak rusuk = 6 × 4 ÷ 2 = 12.</li>
+      <li>Di setiap titik sudut bertemu 3 rusuk, dan satu rusuk memiliki 2 ujung. Jadi banyak rusuk = 8 × 3 ÷ 2 = 12. Kedua cara menghasilkan angka yang sama, sehingga sisi, rusuk, dan titik sudut saling berkaitan.</li>
+      <li>Balok punya tiga ukuran berbeda (p, l, t). Jika ketiganya sama (p = l = t = s), balok menjadi kubus, jadi kubus adalah balok khusus. <a href="kubusslp.html">Pelajari kubus</a>.</li>
+      <li>Diagonal sisi berada pada satu sisi, sedangkan diagonal ruang menembus bagian dalam balok. Keduanya dibentuk dari titik-titik sudut yang sama.</li>
+    </ul></div>
+  <div class="contoh"><b>Contoh kontekstual:</b> Kerangka balok dari kawat memerlukan 12 rusuk. Jika p = 5 cm, l = 4 cm, t = 3 cm, panjang kawat = 4 × (5 + 4 + 3) = 48 cm.</div>
+  <div class="contoh"><span class="tag i3">Indikator 3</span><b>Numerasi: mengambil keputusan.</b> Tersedia kawat 1 m (= 100 cm). Kerangka balok 20 cm × 10 cm × 5 cm memerlukan 4 × 35 = 140 cm &gt; 100 cm, jadi <b>tidak cukup</b> (kurang 40 cm). Kerangka balok 12 cm × 8 cm × 5 cm memerlukan 4 × 25 = 100 cm, jadi <b>tepat cukup</b>.</div>
+  <div class="kes"><b>✅ Kesimpulan: konsep dan unsur balok</b>
+    <ul>
+      <li>Balok dibatasi 6 persegi panjang (tiga pasang sama ukuran), memiliki 12 rusuk dan 8 titik sudut.</li>
+      <li>Balok memiliki 12 diagonal sisi, 4 diagonal ruang, dan 6 bidang diagonal.</li>
+      <li>Panjang kerangka balok K = 4(p + l + t).</li>
+    </ul></div>
+
+  <h3><i class="fa-solid fa-shapes"></i> Jaring-jaring Balok <span class="tag tp">TP 3</span></h3>
+  <p>Jaring-jaring adalah rangkaian persegi panjang yang diperoleh ketika balok dibuka, dan dapat dilipat kembali menjadi balok. Jaring-jaring balok terdiri dari <b>enam persegi panjang</b> (tiga pasang yang sama ukuran). Jika yang dibuat adalah kotak tanpa tutup, jaring-jaringnya terdiri dari <b>lima persegi panjang</b>.</p>
   <p>Perlu diingat: <b>tidak semua</b> rangkaian enam persegi panjang dapat dilipat menjadi balok. Sisi yang bertumpuk atau saling menutupi menandakan rangkaian itu bukan jaring-jaring balok. Untuk memeriksanya, kamu bisa memberi nama titik sudut pada rangkaian tersebut:</p>
   <div class="info">
     <b>Cara memeriksa jaring-jaring balok</b>
@@ -152,7 +394,75 @@ dialog{width:calc(100% - 16px)}
       <li>Lanjutkan sampai semua persegi panjang bernama. Jika ada persegi panjang yang hanya dapat diberi nama yang sama dengan persegi panjang lain, rangkaian itu <b>bukan</b> jaring-jaring balok.</li>
     </ol>
   </div>
-  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','jaring')">✨ Tanya GeoSMART AI</button></p>
+  <div class="contoh" style="margin-top:12px"><span class="tag i1">Indikator 1</span><b>Numerasi: ukuran jaring-jaring.</b> Jaring-jaring balok 5 cm × 4 cm × 3 cm terdiri dari 2 buah 5 × 4, 2 buah 5 × 3, dan 2 buah 4 × 3. Luas karton = 2(20) + 2(15) + 2(12) = 94 cm². Kotak tanpa tutup (atasnya tidak dibuat) memakai 5 persegi panjang: 94 − 20 = 74 cm².</div>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','jaring')">✨ Tanya Gemini</button></p>
+</div>
+
+<div class="section" id="buatJaring">
+  <h2><i class="fa-solid fa-scissors"></i> Ayo Membuat Jaring-jaring Balok <span class="tag tp">TP 3</span></h2>
+  <p>Agar kamu benar-benar bisa <b>membuat jaring-jaring</b> dan <b>membuat balok dari jaring-jaringnya</b>, lakukan dua kegiatan berikut langsung di layar.</p>
+
+  <div class="info">
+    <b>Kegiatan 1 &ndash; Susun jaring-jaring balokmu di layar</b><br>
+    Ukuran balok: p = 5 cm, l = 4 cm, t = 3 cm. Satu petak pada papan = 1 cm. Kamu punya enam persegi panjang: dua buah 5 &times; 4 cm, dua buah 5 &times; 3 cm, dan dua buah 4 &times; 3 cm.
+    <ol>
+      <li>Pilih satu persegi panjang pada palet, tekan <b>Putar</b> jika ingin memutarnya, lalu ketuk papan untuk menempatkannya (pojok kiri atas persegi panjang berada di petak yang kamu ketuk). Ketuk persegi panjang yang sudah terpasang untuk melepasnya kembali.</li>
+      <li>Susun keenamnya sehingga saling bersambung (sisi bertemu sisi) dan tidak saling menimpa.</li>
+      <li>Tekan <b>Periksa &amp; lipat</b>. Web akan melipat rangkaianmu untuk menguji apakah rangkaian itu dapat menjadi balok berukuran 5 &times; 4 &times; 3 cm.</li>
+      <li>Jika berhasil, setiap persegi panjang diberi nama sisi balok. Persegi panjang 5 &times; 4 cm yang paling atas (jika sejajar, yang paling kiri) dianggap sebagai <b>Alas</b>, dan arah atas pada layar dianggap bagian <b>belakang</b>.</li>
+    </ol>
+  </div>
+
+  <div class="kanvas-jaring">
+    <div class="jg-palet" id="jgPalet" role="group" aria-label="Palet enam persegi panjang"></div>
+    <div class="jg-pilih" id="jgPilih" aria-live="polite"></div>
+    <div class="jg-scroll">
+      <svg id="jgSvg" class="jg-svg" viewBox="0 0 440 352" tabindex="0" role="application" aria-label="Papan menyusun jaring-jaring balok. Gunakan tombol panah untuk memindahkan penanda, Enter untuk menempatkan atau melepas persegi panjang, dan huruf R untuk memutar."></svg>
+    </div>
+    <div class="jg-hitung" id="jgHitung">Persegi panjang terpasang: 0 dari 6</div>
+    <div class="jg-hasil" id="jgHasil" role="status" aria-live="polite">Pilih persegi panjang pada palet, lalu ketuk papan untuk mulai menyusun.</div>
+    <div class="jg-aksi">
+      <button type="button" class="btn alt" id="jgPutar">⟳ Putar 90°</button>
+      <button type="button" class="btn" id="jgPeriksa" disabled>✅ Periksa &amp; lipat</button>
+      <button type="button" class="btn alt" id="jgUlang">↺ Ulangi</button>
+    </div>
+  </div>
+
+  <p style="margin-top:12px"><b>a.</b> Apakah rangkaianmu dapat dilipat menjadi balok? Ada berapa pasang persegi panjang yang ukurannya sama, dan apa saja ukurannya? Persegi panjang mana yang berhadapan dengan Alas?</p>
+  <textarea placeholder="Ketik jawabanmu di sini..."></textarea>
+  <p><span class="tag i1">Indikator 1</span><span class="tag i3">Indikator 3</span><b>b.</b> Anggap setiap petak berukuran 1 cm &times; 1 cm. Hitunglah luas seluruh rangkaian persegi panjang yang kamu susun, lalu bandingkan dengan L = 94 cm&sup2; pada materi di bawah. Apa yang kamu temukan, dan apa artinya bagi banyak karton yang kamu perlukan?</p>
+  <textarea placeholder="Ketik jawabanmu di sini..."></textarea>
+  <details class="jawab-detail"><summary>Lihat jawaban a dan b setelah mencoba</summary>
+    <p><b>a.</b> Tiga pasang: 5 &times; 4 cm (Alas dan Atas), 5 &times; 3 cm (Depan dan Belakang), dan 4 &times; 3 cm (Kiri dan Kanan). Yang berhadapan dengan Alas adalah Atas.<br>
+    <b>b.</b> 2(20) + 2(15) + 2(12) = 40 + 30 + 24 = 94 cm&sup2;, sama dengan luas permukaan balok. Artinya karton yang diperlukan paling sedikit 94 cm&sup2; (belum termasuk bagian untuk merekatkan).</p>
+  </details>
+
+  <div class="info" style="margin-top:14px">
+    <b>Kegiatan 2 &ndash; Memeriksa dan menamai jaring-jaring</b><br>
+    Kerjakan dengan cara memeriksa jaring-jaring pada materi di atas. Kamu boleh mencoba susunannya di papan Kegiatan 1.
+  </div>
+  <p style="margin-top:10px"><span class="tag i2">Indikator 2</span><b>c.</b> Seorang siswa menyusun enam persegi panjang yang bersambung, tetapi saat dilipat ada dua persegi panjang yang saling bertumpuk. Apakah rangkaian itu jaring-jaring balok? Jelaskan alasanmu.</p>
+  <textarea placeholder="Ketik jawabanmu di sini..."></textarea>
+  <p style="margin-top:10px"><b>d.</b> <span class="tag tp">Menamai titik sudut</span> Pada balok ABCD.EFGH dengan alas ABCD, tuliskan nama keenam persegi panjang dan sebutkan pasangan sisi yang berhadapan.</p>
+  <textarea placeholder="Contoh: alas ABCD berhadapan dengan ..."></textarea>
+  <details class="jawab-detail"><summary>Lihat jawaban c dan d setelah mencoba</summary>
+    <p><b>c.</b> Bukan jaring-jaring balok. Dua persegi panjang yang bertumpuk menutupi sisi yang sama, sehingga ada sisi balok yang tidak tertutup.<br>
+    <b>d.</b> Keenam persegi panjang: ABCD (alas), EFGH (atas), ABFE (depan), DCGH (belakang), DAEH (kiri), CBFG (kanan). Pasangan yang berhadapan: ABCD&ndash;EFGH, ABFE&ndash;DCGH, dan DAEH&ndash;CBFG. Keenam nama berbeda (tidak ada yang kembar), sehingga ketiganya membentuk tiga pasang sisi balok.</p>
+  </details>
+
+  <div class="why"><b>💡 Mengapa harus enam persegi panjang, dan mengapa tidak semua susunan bisa?</b><br>
+    Jaring-jaring adalah balok yang dibuka sehingga keenam sisinya terbentang pada satu bidang tanpa terpisah. Balok punya 6 sisi, maka jaring-jaringnya 6 persegi panjang, dan sisi yang berhadapan harus sama ukuran. Pada balok, tepat tiga sisi bertemu di setiap titik sudut. Jika ada persegi panjang yang bertumpuk atau sisi yang bersambung tidak sama panjang, susunan itu tidak bisa menutup balok tepat satu kali.</div>
+  <div class="hub"><b>🔗 Hubungan antarkonsep</b>
+    <ul>
+      <li>Jaring-jaring menghubungkan unsur dengan ukuran: tiap persegi panjang adalah satu sisi, dan sambungan antarpersegi panjang adalah rusuk.</li>
+      <li>Jumlah luas keenam persegi panjang pada jaring-jaring adalah luas permukaan balok. Ini dasar rumus L = 2(p×l + p×t + l×t) pada bagian berikutnya.</li>
+    </ul></div>
+  <div class="contoh"><b>Contoh kontekstual:</b> Kardus kemasan dibuat dengan menggambar jaring-jaring pada karton, memotongnya, lalu melipatnya. Jika jaring-jaringnya salah, kotak akan bocor atau bertumpuk.</div>
+  <div class="kes"><b>✅ Kesimpulan: jaring-jaring balok</b>
+    <ul>
+      <li>Jaring-jaring balok terdiri dari 6 persegi panjang (tiga pasang sama ukuran) yang bersambung pada sisinya (kotak tanpa tutup: 5 persegi panjang).</li>
+      <li>Tidak semua susunan 6 persegi panjang dapat dilipat menjadi balok. Cara memeriksanya: menamai titik sudut dan memastikan tidak ada persegi panjang yang bernama sama.</li>
+    </ul></div>
 </div>
 
 <div class="section">
@@ -163,35 +473,258 @@ dialog{width:calc(100% - 16px)}
 
 <div class="section">
   <h2><i class="fa-solid fa-square-root-variable"></i> Luas Permukaan dan Volume</h2>
-  <h3>Luas Permukaan</h3>
-  <p>Luas permukaan adalah jumlah luas seluruh sisi. Balok memiliki 3 jenis persegi panjang yang masing-masing berjumlah dua. Jika balok dibuka menjadi jaring-jaring, luas permukaannya sama dengan jumlah luas jaring-jaring tersebut.</p>
-  <div class="grid">
+  <h3>Luas Permukaan <span class="tag tp">TP 4</span></h3>
+  <p>Luas permukaan adalah jumlah luas seluruh sisi. Balok memiliki 3 jenis persegi panjang yang masing-masing berjumlah dua. Jika balok dibuka menjadi jaring-jaring, luas permukaannya sama dengan jumlah luas keenam persegi panjang tersebut.</p>
+
+  <div class="info"><span class="tag i2">Indikator 2</span><b>Kegiatan 3 &ndash; Menemukan rumus luas permukaan balok</b>
+    <p style="margin:8px 0 4px"><b>🎯 Tujuan kegiatan:</b> setelah mengerjakan ini, kamu dapat</p>
+    <ul style="margin:0;padding-left:20px">
+      <li>menjelaskan mengapa luas permukaan balok sama dengan jumlah luas 6 persegi panjang,</li>
+      <li>menemukan pola dari tabel hitunganmu sendiri,</li>
+      <li>menulis rumus luas permukaan balok dengan kata-katamu sendiri.</li>
+    </ul>
+  </div>
+
+  <div class="konsep" style="margin-top:12px">
+    <p><b>📌 Ingat dulu tiga hal ini:</b></p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>p, l, t</b> = panjang, lebar, dan tinggi balok.</li>
+      <li><b>Luas persegi panjang</b> = panjang × lebar. Misalnya sisi alas luasnya p × l.</li>
+      <li><b>Luas permukaan</b> = jumlah luas semua sisi (tidak ada yang terlewat).</li>
+    </ul>
+  </div>
+
+  <div class="svgbox">
+    <svg viewBox="0 0 220 130" role="img" aria-label="Jaring-jaring balok: dua persegi panjang p kali l, dua p kali t, dan dua l kali t">
+      <g stroke="#b45309" stroke-width="1.5">
+        <rect x="55" y="5" width="50" height="30" fill="#bbf7d0"/>
+        <rect x="5" y="35" width="50" height="40" fill="#fed7aa"/>
+        <rect x="55" y="35" width="50" height="40" fill="#fef3c7"/>
+        <rect x="105" y="35" width="50" height="40" fill="#e9d5ff"/>
+        <rect x="155" y="35" width="50" height="40" fill="#bfdbfe"/>
+        <rect x="55" y="75" width="50" height="30" fill="#fecaca"/>
+      </g>
+      <g font-size="10" font-weight="800" fill="#1e2937" text-anchor="middle" dominant-baseline="central">
+        <text x="80" y="20">① p×t</text><text x="30" y="55">② l×t</text><text x="80" y="55">③ p×l</text>
+        <text x="130" y="55">④ l×t</text><text x="180" y="55">⑤ p×t</text><text x="80" y="90">⑥ p×t</text>
+      </g>
+    </svg>
+    <div style="font-size:.92rem;color:#475569">Gambar ini hanya menunjukkan bahwa jaring-jaring terdiri dari enam persegi panjang. Dalam balok, sisi yang berhadapan sama ukuran, jadi ada <b>tiga pasang</b>: p×l, p×t, dan l×t (masing-masing dua buah).</div>
+  </div>
+
+  <div class="contoh"><b>✏️ Contoh yang sudah dikerjakan (p = 3 cm, l = 2 cm, t = 1 cm):</b><br>
+    Langkah 1: alas dan atas = 2 × (3 × 2) = <b>12 cm²</b><br>
+    Langkah 2: depan dan belakang = 2 × (3 × 1) = <b>6 cm²</b><br>
+    Langkah 3: kiri dan kanan = 2 × (2 × 1) = <b>4 cm²</b><br>
+    Langkah 4: luas permukaan = 12 + 6 + 4 = <b>22 cm²</b></div>
+
+  <p style="margin:12px 0 4px"><b>Sekarang giliranmu.</b> Isi tabel dengan langkah yang sama, lalu tekan <b>Periksa</b>. Jika ada kotak merah, hitung ulang kolom itu.</p>
+  <div class="tbl-aktif" id="tblLuas">
+    <div class="scroll"><table class="tb tb-in">
+      <thead><tr><th>Ukuran balok (p × l × t)</th><th>① Alas + atas 2(p×l)</th><th>② Depan + belakang 2(p×t)</th><th>③ Kiri + kanan 2(l×t)</th><th>④ Luas permukaan (① + ② + ③)</th></tr></thead>
+      <tbody>
+        <tr><td>5 × 4 × 3 cm</td><td><input inputmode="decimal" data-a="40" aria-label="Alas dan atas untuk 5 kali 4 kali 3"> cm²</td><td><input inputmode="decimal" data-a="30" aria-label="Depan dan belakang untuk 5 kali 4 kali 3"> cm²</td><td><input inputmode="decimal" data-a="24" aria-label="Kiri dan kanan untuk 5 kali 4 kali 3"> cm²</td><td><input inputmode="decimal" data-a="94" aria-label="Luas permukaan untuk 5 kali 4 kali 3"> cm²</td></tr>
+        <tr><td>6 × 4 × 2 cm</td><td><input inputmode="decimal" data-a="48" aria-label="Alas dan atas untuk 6 kali 4 kali 2"> cm²</td><td><input inputmode="decimal" data-a="24" aria-label="Depan dan belakang untuk 6 kali 4 kali 2"> cm²</td><td><input inputmode="decimal" data-a="16" aria-label="Kiri dan kanan untuk 6 kali 4 kali 2"> cm²</td><td><input inputmode="decimal" data-a="88" aria-label="Luas permukaan untuk 6 kali 4 kali 2"> cm²</td></tr>
+        <tr><td>8 × 5 × 3 cm</td><td><input inputmode="decimal" data-a="80" aria-label="Alas dan atas untuk 8 kali 5 kali 3"> cm²</td><td><input inputmode="decimal" data-a="48" aria-label="Depan dan belakang untuk 8 kali 5 kali 3"> cm²</td><td><input inputmode="decimal" data-a="30" aria-label="Kiri dan kanan untuk 8 kali 5 kali 3"> cm²</td><td><input inputmode="decimal" data-a="158" aria-label="Luas permukaan untuk 8 kali 5 kali 3"> cm²</td></tr>
+      </tbody>
+    </table></div>
+    <button type="button" class="btn" onclick="cekTabel('tblLuas')">✅ Periksa</button>
+    <div class="res" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="konsep">
+    <p><b>🔎 Temukan polanya.</b> Lihat tabelmu yang sudah benar, lalu jawab dalam hati:</p>
+    <ol style="margin:4px 0 0;padding-left:20px">
+      <li>Kolom ①, ②, dan ③: setiap kolom memakai perkalian dua ukuran yang mana?</li>
+      <li>Mengapa setiap perkalian itu dikali 2?</li>
+      <li>Kolom ④: bagaimana kamu mendapatkannya dari kolom ①, ②, dan ③?</li>
+    </ol>
+  </div>
+
+  <p><b>Kesimpulan:</b> Lengkapi kalimat ini, lalu tulis rumusnya.</p>
+  <p style="margin:0 0 4px;color:#475569"><i>"Luas permukaan balok = 2 × (........) + 2 × (........) + 2 × (........). Kalau 2 dikeluarkan, L = ........"</i></p>
+  <textarea placeholder="Tulis kalimat lengkapmu dan rumus L di sini..."></textarea>
+  <details class="jawab-detail"><summary>Lihat contoh jawaban setelah mencoba</summary>
+    <p>Luas permukaan balok = 2 × (p × l) + 2 × (p × t) + 2 × (l × t). Karena ada tiga pasang persegi panjang yang sama ukuran, jadi <b>L = 2(p×l + p×t + l×t)</b>.</p>
+  </details>
+
+  <div class="why" style="margin-top:14px"><b>🤔 Apa yang belum kamu mengerti?</b> Buka yang cocok dengan kebingunganmu:
+    <details class="jawab-detail"><summary>Apa itu p, l, dan t?</summary><p>p adalah panjang, l adalah lebar, dan t adalah tinggi balok. Balok punya tiga ukuran yang boleh berbeda, sehingga perlu tiga huruf.</p></details>
+    <details class="jawab-detail"><summary>Mengapa setiap luas dikali 2?</summary><p>Balok punya tiga pasang sisi. Dalam satu pasang, dua sisinya sama ukuran (misalnya alas dan atas). Jadi luas satu sisi dihitung dua kali.</p></details>
+    <details class="jawab-detail"><summary>Mengapa ada tiga jenis perkalian?</summary><p>Sisi alas dan atas memakai p × l, sisi depan dan belakang memakai p × t, sisi kiri dan kanan memakai l × t. Tiga pasang sisi berarti tiga jenis perkalian.</p></details>
+    <details class="jawab-detail"><summary>Mengapa satuannya cm², bukan cm?</summary><p>Luas mengukur "seberapa lebar permukaan", yaitu berapa persegi satuan 1 cm × 1 cm yang menutupinya. Karena itulah satuannya cm × cm = cm².</p></details>
+    <p style="margin:10px 0 0"><button class="btn" onclick="bukaAI('materi','luas')">✨ Masih bingung? Tanya Gemini</button></p>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
     <div class="card"><h4>Balok</h4><span class="formula">L = 2(p×l + p×t + l×t)</span>
       <div class="contoh">Balok p = 5 cm, l = 4 cm, t = 3 cm:<br>alas dan atas = 2×5×4 = 40 cm²<br>depan dan belakang = 2×5×3 = 30 cm²<br>kiri dan kanan = 2×4×3 = 24 cm²<br>L = 40 + 30 + 24 = <b>94 cm²</b></div></div>
-    
+    <div class="card"><h4>Kubus sebagai balok khusus</h4><span class="formula">p = l = t = s → L = 6 × s × s</span>
+      <div class="contoh">Jika p = l = t = s, maka 2(s×s + s×s + s×s) = 6 × s × s, rumus luas permukaan kubus.</div></div>
   </div>
   <p class="contoh" style="margin-top:12px"><b>Eksplorasi:</b> buka tab <b>Jaring-jaring</b> pada bagian Eksplorasi di atas, ubah p, l, t, lalu buka dan tutup jaring-jaringnya. Perhatikan enam persegi panjang yang luasnya dijumlahkan.</p>
-  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','luas')">✨ Tanya GeoSMART AI</button></p>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','luas')">✨ Tanya Gemini</button></p>
+  <div class="why"><b>💡 Mengapa L = 2(p×l + p×t + l×t)?</b><br>
+    Luas permukaan adalah jumlah luas semua sisi. Balok punya tiga pasang persegi panjang yang sama ukuran, yaitu p×l, p×t, dan l×t. Tiap pasang dihitung dua kali, sehingga L = 2(p×l) + 2(p×t) + 2(l×t). Rumus ini bukan untuk dihafal: kamu menemukannya sendiri dari jaring-jaring pada Kegiatan 3.</div>
+  <div class="hub"><b>🔗 Hubungan antarkonsep</b>
+    <ul>
+      <li>Jika p, l, dan t semuanya menjadi 2 kali, tiap luas persegi panjang menjadi 2 × 2 = 4 kali lebih luas, sehingga luas permukaan menjadi 4 kali.</li>
+      <li>Satuan luas berpangkat dua (cm²) karena yang diukur adalah luasan.</li>
+      <li>Balok tanpa tutup tidak memakai luas bagian atas. Jadi L = 2(p×l + p×t + l×t) − p×l jika yang dibuang adalah tutup (sisi p×l).</li>
+    </ul></div>
+  <div class="contoh"><b>Contoh kontekstual:</b> Kotak kado berukuran 20 cm × 15 cm × 10 cm dibungkus kertas: L = 2(300 + 200 + 150) = 1.300 cm². Siapkan kertas sedikit lebih besar untuk lipatan.</div>
+  <div class="contoh"><span class="tag i3">Indikator 3</span><b>Numerasi: prediksi dan keputusan.</b> Satu lembar kertas kado berukuran 50 cm × 40 cm (2.000 cm²). Kotak 20 × 15 × 10 cm memerlukan 1.300 cm², jadi <b>cukup</b> (sisa 700 cm²) jika tanpa lipatan. Kotak 25 × 20 × 15 cm: L = 2(500 + 375 + 300) = 2.350 cm² &gt; 2.000 cm², jadi <b>tidak cukup</b>.</div>
+  <div class="kes"><b>✅ Kesimpulan: luas permukaan balok</b>
+    <ul>
+      <li>Luas permukaan balok = jumlah luas 6 persegi panjang pada jaring-jaringnya, yaitu L = 2(p×l + p×t + l×t).</li>
+      <li>Rumus dipakai bila yang dihitung adalah bahan pembungkus, cat, atau lapisan permukaan, dengan satuan kuadrat.</li>
+    </ul></div>
 
-  <h3>Volume</h3>
+  <h3>Volume <span class="tag tp">TP 5</span></h3>
   <p>Volume menyatakan besar ruang yang ditempati suatu benda. Kubus dengan rusuk 1 cm memiliki volume 1 cm³ (kubus satuan). Volume balok adalah banyaknya kubus satuan yang dapat mengisi balok tersebut. Jangan lupa memberi satuan volume (pangkat tiga).</p>
-  <div class="grid">
-    <div class="card"><h4>Balok</h4><span class="formula">V = p × l × t</span>
-      <div class="contoh">Kotak 8 cm × 4 cm × 2 cm: 4 lajur berisi 8 kubus satuan, sebanyak 2 lapis.<br>V = 8 × 4 × 2 = <b>64 cm³</b></div></div>
-    
+
+  <div class="info"><span class="tag i2">Indikator 2</span><b>Kegiatan 4 &ndash; Menyusun kubus satuan untuk menemukan rumus volume</b><br>
+    <ol>
+      <li>Geser penggeser untuk mengubah panjang, lebar, dan tinggi balok. Kotak di bawah menunjukkan <b>satu lapis</b> kubus satuan (tampak atas).</li>
+      <li>Isi tabel: banyak kubus satuan pada satu lapis, banyak lapis, dan volume. Lalu tekan <b>Periksa</b>.</li>
+    </ol></div>
+  <div class="vs-box">
+    <div class="vs-ctrl">
+      <div><label for="vsP">Panjang: <b id="vsPn">4</b></label><br><input type="range" id="vsP" min="1" max="6" value="4"></div>
+      <div><label for="vsL">Lebar: <b id="vsLn">3</b></label><br><input type="range" id="vsL" min="1" max="6" value="3"></div>
+      <div><label for="vsT">Tinggi: <b id="vsTn">2</b></label><br><input type="range" id="vsT" min="1" max="6" value="2"></div>
+    </div>
+    <div class="vs-grid" id="vsGrid" aria-hidden="true"></div>
+    <div class="res" id="vsTeks" role="status" aria-live="polite"></div>
   </div>
-  <p class="contoh" style="margin-top:12px"><b>Ingat konversi:</b> 1 liter = 1.000 cm³ = 1 dm³, dan 1 m³ = 1.000 dm³ = 1.000 liter.</p>
-  <button class="btn" onclick="bukaAI('materi','volume')">✨ Tanya GeoSMART AI</button>
+  <div class="tbl-aktif" id="tblVol">
+    <div class="scroll"><table class="tb tb-in">
+      <thead><tr><th>Ukuran (p × l × t)</th><th>Kubus satuan per lapis (p × l)</th><th>Banyak lapis (t)</th><th>Volume (kubus satuan)</th></tr></thead>
+      <tbody>
+        <tr><td>3 × 2 × 2</td><td><input inputmode="decimal" data-a="6" aria-label="Kubus satuan per lapis untuk 3 kali 2 kali 2"></td><td><input inputmode="decimal" data-a="2" aria-label="Banyak lapis untuk 3 kali 2 kali 2"></td><td><input inputmode="decimal" data-a="12" aria-label="Volume untuk 3 kali 2 kali 2"></td></tr>
+        <tr><td>4 × 3 × 2</td><td><input inputmode="decimal" data-a="12" aria-label="Kubus satuan per lapis untuk 4 kali 3 kali 2"></td><td><input inputmode="decimal" data-a="2" aria-label="Banyak lapis untuk 4 kali 3 kali 2"></td><td><input inputmode="decimal" data-a="24" aria-label="Volume untuk 4 kali 3 kali 2"></td></tr>
+        <tr><td>5 × 4 × 3</td><td><input inputmode="decimal" data-a="20" aria-label="Kubus satuan per lapis untuk 5 kali 4 kali 3"></td><td><input inputmode="decimal" data-a="3" aria-label="Banyak lapis untuk 5 kali 4 kali 3"></td><td><input inputmode="decimal" data-a="60" aria-label="Volume untuk 5 kali 4 kali 3"></td></tr>
+      </tbody>
+    </table></div>
+    <button type="button" class="btn" onclick="cekTabel('tblVol')">✅ Periksa</button>
+    <div class="res" role="status" aria-live="polite"></div>
+  </div>
+  <p><b>Kesimpulan:</b> Jika kamu mempunyai sebuah kotak berbentuk balok, bagaimana cara menghitung banyak kubus satuan yang muat di dalamnya? Tulis rumus volume balok dengan ukuran <i>p</i>, <i>l</i>, dan <i>t</i>.</p>
+  <textarea placeholder="Ketik jawabanmu di sini..."></textarea>
+  <details class="jawab-detail"><summary>Lihat contoh jawaban setelah mencoba</summary>
+    <p>Satu lapis berisi p × l kubus satuan, dan ada t lapis. Banyak kubus satuan = (p × l) × t, sehingga V = p × l × t.</p>
+  </details>
+
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h4>Balok</h4><span class="formula">V = p × l × t</span>
+      <div class="contoh">Kotak 8 cm × 4 cm × 2 cm: satu lapis berisi 8 × 4 = 32 kubus satuan, sebanyak 2 lapis.<br>V = 8 × 4 × 2 = <b>64 cm³</b></div></div>
+  </div>
+  <p class="contoh" style="margin-top:12px"><b>Ingat konversi:</b><br>
+    Panjang: 1 m = 100 cm = 10 dm.<br>
+    Luas: 1 m² = 10.000 cm² = 100 dm², dan 1 dm² = 100 cm².<br>
+    Volume: 1 liter = 1.000 cm³ = 1 dm³, dan 1 m³ = 1.000 dm³ = 1.000 liter.</p>
+
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','volume')">✨ Tanya Gemini</button></p>
+  <div class="why"><b>💡 Mengapa V = p × l × t?</b><br>
+    Volume diukur dengan menghitung berapa kubus satuan (rusuk 1) yang mengisi balok. Alasnya berisi p × l kubus satuan sebagai satu lapis, dan ada t lapis setinggi balok. Jadi banyak kubus satuan = (p × l) × t. Satuannya berpangkat tiga (cm³) karena yang diukur adalah ruang.</div>
+  <div class="hub"><b>🔗 Hubungan antarkonsep</b>
+    <ul>
+      <li>Volume = luas alas × tinggi = (p × l) × t. Jika p = l = t = s, rumus ini menjadi V = s × s × s, rumus volume kubus.</li>
+      <li>Luas permukaan dan volume sama-sama dihitung dari p, l, dan t, tetapi berbeda arti: luas permukaan mengukur kulit luar (cm²), volume mengukur isi (cm³).</li>
+      <li>Jika salah satu ukuran menjadi 2 kali, volume menjadi 2 kali. Jika ketiganya menjadi 2 kali, volume menjadi 2 × 2 × 2 = 8 kali.</li>
+    </ul></div>
+  <div class="contoh"><b>Contoh kontekstual:</b> Akuarium berukuran 60 cm × 40 cm × 30 cm: V = 60 × 40 × 30 = 72.000 cm³ = 72 liter air saat penuh.</div>
+  <div class="contoh"><span class="tag i3">Indikator 3</span><b>Numerasi: prediksi dan keputusan.</b> Ember berisi 20 liter air. Akuarium di atas menampung 72 liter saat penuh, sehingga 20 liter mengisi sekitar 20 ÷ 72 ≈ 28% akuarium. Keputusan: untuk memenuhinya perlu 72 ÷ 20 = 3,6 ember, jadi <b>dibutuhkan 4 ember</b> (dibulatkan ke atas).</div>
+  <div class="kes"><b>✅ Kesimpulan: volume balok</b>
+    <ul>
+      <li>Volume balok = banyak kubus satuan pengisinya = p × l × t, dengan satuan kubik.</li>
+      <li>Rumus dipakai untuk kapasitas, misalnya air dalam bak, dan perlu konversi: 1 liter = 1.000 cm³.</li>
+    </ul></div>
+</div>
+
+<div class="section" id="numerasiTabel">
+  <h2><i class="fa-solid fa-table"></i> Numerasi: Baca Tabel, Bandingkan, dan Putuskan <span class="tag tp">TP 6</span></h2>
+  <p>Di sini kamu menggunakan rumus <b>L = 2(p×l + p×t + l×t)</b> dan <b>V = p × l × t</b> bukan hanya untuk menghitung, tetapi juga untuk <b>membaca tabel</b>, <b>menemukan hubungan</b>, <b>memprediksi</b>, dan <b>mengambil keputusan</b>.</p>
+
+  <div class="info"><span class="tag i2">Indikator 2</span><span class="tag i3">Indikator 3</span><b>Kegiatan 5 &ndash; Tabel ukuran balok yang bisa diubah</b><br>
+    Geser penggeser untuk memilih ukuran awal dan pembesarnya. Baca tabel yang muncul, lalu <b>tebak dulu</b> sebelum melihat hasilnya: jika semua ukuran dibuat <i>k</i> kali, luas permukaan dan volume menjadi berapa kali?</div>
+  <div class="nm-box">
+    <div class="nm-ctrl">
+      <div><label for="nmP">p: <b id="nmPv">3</b> cm</label><br><input type="range" id="nmP" min="1" max="10" value="3"></div>
+      <div><label for="nmL">l: <b id="nmLv">2</b> cm</label><br><input type="range" id="nmL" min="1" max="10" value="2"></div>
+      <div><label for="nmT">t: <b id="nmTv">1</b> cm</label><br><input type="range" id="nmT" min="1" max="10" value="1"></div>
+      <div><label for="nmK">Semua ukuran diperbesar <b id="nmKv">2</b> kali</label><br><input type="range" id="nmK" min="1" max="5" value="2"></div>
+    </div>
+    <div id="nmTabel"></div>
+    <div class="res" id="nmTeks" role="status" aria-live="polite"></div>
+  </div>
+  <p><b>Tulis temuanmu:</b> Apa hubungan antara pembesar ukuran (<i>k</i>) dengan perubahan luas permukaan dan volume? Coba beberapa nilai <i>k</i> dan ukuran.</p>
+  <textarea placeholder="Contoh: jika semua ukuran 2 kali, luas permukaan menjadi ... kali karena ..., volume menjadi ... kali karena ..."></textarea>
+  <details class="jawab-detail"><summary>Lihat contoh jawaban setelah mencoba</summary>
+    <p>Jika p, l, dan t menjadi <i>k</i> kali, luas permukaan menjadi <i>k</i> × <i>k</i> = k² kali (karena L memuat perkalian dua ukuran), dan volume menjadi k × k × k = k³ kali (karena V memuat perkalian tiga ukuran). Hubungan ini tidak bergantung pada ukuran awal.</p>
+  </details>
+
+  <div class="info" style="margin-top:16px"><span class="tag i2">Indikator 2</span><b>Kegiatan 6 &ndash; Membaca dan melengkapi tabel tiga kotak</b><br>
+    Toko menjual tiga kotak balok: A (10 × 8 × 5 cm), B (20 × 16 × 10 cm), dan C (30 × 24 × 15 cm). Lengkapi tabel, lalu tekan <b>Periksa</b>.</div>
+  <div class="tbl-aktif" id="tblKotak">
+    <div class="scroll"><table class="tb tb-in">
+      <thead><tr><th>Kotak</th><th>Ukuran (cm)</th><th>Luas permukaan (cm²)</th><th>Volume (cm³)</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>10 × 8 × 5</td><td><input inputmode="decimal" data-a="340" aria-label="Luas permukaan kotak A"></td><td><input inputmode="decimal" data-a="400" aria-label="Volume kotak A"></td></tr>
+        <tr><td>B</td><td>20 × 16 × 10</td><td><input inputmode="decimal" data-a="1360" aria-label="Luas permukaan kotak B"></td><td><input inputmode="decimal" data-a="3200" aria-label="Volume kotak B"></td></tr>
+        <tr><td>C</td><td>30 × 24 × 15</td><td><input inputmode="decimal" data-a="3060" aria-label="Luas permukaan kotak C"></td><td><input inputmode="decimal" data-a="10800" aria-label="Volume kotak C"></td></tr>
+      </tbody>
+    </table></div>
+    <button type="button" class="btn" onclick="cekTabel('tblKotak')">✅ Periksa</button>
+    <div class="res" role="status" aria-live="polite"></div>
+  </div>
+  <p><span class="tag i2">Indikator 2</span><b>Bandingkan dengan kotak A.</b> Isi berapa kali lipat ukuran, luas permukaan, dan volume kotak B dan C terhadap kotak A.</p>
+  <div class="tbl-aktif" id="tblBanding">
+    <div class="scroll"><table class="tb tb-in">
+      <thead><tr><th>Kotak</th><th>Ukuran (× A)</th><th>Luas permukaan (× A)</th><th>Volume (× A)</th></tr></thead>
+      <tbody>
+        <tr><td>B</td><td><input inputmode="decimal" data-a="2" aria-label="Perbandingan ukuran B terhadap A"></td><td><input inputmode="decimal" data-a="4" aria-label="Perbandingan luas B terhadap A"></td><td><input inputmode="decimal" data-a="8" aria-label="Perbandingan volume B terhadap A"></td></tr>
+        <tr><td>C</td><td><input inputmode="decimal" data-a="3" aria-label="Perbandingan ukuran C terhadap A"></td><td><input inputmode="decimal" data-a="9" aria-label="Perbandingan luas C terhadap A"></td><td><input inputmode="decimal" data-a="27" aria-label="Perbandingan volume C terhadap A"></td></tr>
+      </tbody>
+    </table></div>
+    <button type="button" class="btn" onclick="cekTabel('tblBanding')">✅ Periksa</button>
+    <div class="res" role="status" aria-live="polite"></div>
+  </div>
+
+  <h3 style="font-size:1.05rem"><span class="tag i3">Indikator 3</span>Prediksi dan keputusan</h3>
+  <p style="margin:4px 0"><b>1.</b> Satu kaleng cat cukup untuk mengecat kotak A sebanyak 4 buah. Jika kaleng yang sama dipakai untuk mengecat kotak B, berapa kotak B yang dapat dicat?</p>
+  <div><button class="opt" onclick="pilih(this,true)">1 kotak</button><button class="opt" onclick="pilih(this,false)">2 kotak</button><button class="opt" onclick="pilih(this,false)">4 kotak</button></div><div class="res"></div>
+  <details class="jawab-detail"><summary>Lihat alasan</summary><p>Cat untuk 4 kotak A = 4 × 340 = 1.360 cm². Luas permukaan kotak B = 1.360 cm². Jadi hanya cukup untuk 1 kotak B. Ukuran 2 kali berarti luas 4 kali, sehingga 4 kotak A setara 1 kotak B.</p></details>
+  <p style="margin:12px 0 4px"><b>2.</b> Kotak A penuh berisi 0,4 liter madu (400 cm³). Berapa liter madu yang dapat dimuat kotak C jika penuh?</p>
+  <div><button class="opt" onclick="pilih(this,false)">1,2 liter</button><button class="opt" onclick="pilih(this,false)">3,6 liter</button><button class="opt" onclick="pilih(this,true)">10,8 liter</button></div><div class="res"></div>
+  <details class="jawab-detail"><summary>Lihat alasan</summary><p>V kotak C = 30 × 24 × 15 = 10.800 cm³ = 10,8 liter. Ukuran 3 kali berarti volume 3 × 3 × 3 = 27 kali, dan 27 × 0,4 = 10,8 liter.</p></details>
+  <p style="margin:12px 0 4px"><b>3.</b> Kamu hanya punya dana untuk bahan karton seluas 1.500 cm². Kotak mana yang paling besar yang masih bisa dibuat dari ketiga kotak di atas? Tuliskan alasan matematisnya.</p>
+  <textarea placeholder="Bandingkan luas permukaan A, B, dan C dengan 1.500 cm²..."></textarea>
+  <details class="jawab-detail"><summary>Lihat contoh jawaban setelah mencoba</summary><p>Luas permukaan A = 340, B = 1.360, C = 3.060 cm². Yang tidak melebihi 1.500 cm² adalah kotak A dan B. Kotak yang paling besar di antara keduanya adalah B (1.360 cm², sisa 140 cm²). Kotak C memerlukan 3.060 cm², jadi tidak cukup. Keputusan: pilih kotak B.</p></details>
+
+  <div class="why"><b>💡 Mengapa penting memprediksi lebih dulu?</b><br>
+    Dengan tahu bahwa perubahan ukuran berpengaruh <i>k</i>² pada luas permukaan dan <i>k</i>³ pada volume, kamu dapat memperkirakan bahan dan kapasitas <b>tanpa menghitung ulang</b>, dan memilih ukuran yang tepat sebelum membeli atau membuat.</div>
+  <div class="kes"><b>✅ Kesimpulan: numerasi pada balok</b>
+    <ul>
+      <li>Tabel ukuran membantu menemukan hubungan: semua ukuran × k, luas permukaan × k², volume × k³.</li>
+      <li>Hasil hitungan harus ditafsirkan dengan konteks (satuan, cukup atau tidak cukup, pilihan termurah atau paling sesuai).</li>
+    </ul></div>
 </div>
 
 <div class="section">
-  <h2><i class="fa-solid fa-clipboard-question"></i> Latihan Mandiri Numerasi Geometri</h2>
-  <div class="info" style="margin-bottom:16px">Setiap soal dikerjakan dalam <b>tiga langkah numerasi</b>: angka dan simbol, analisis informasi, lalu kesimpulan. Isi semua dengan caramu sendiri, konsultasikan ke AI untuk dicek lewat petunjuk, lalu buka pembahasan.</div>
+  <h2><i class="fa-solid fa-list-check"></i> Latihan Pemahaman Konsep</h2>
+  <div class="info" style="margin-bottom:16px">Soal-soal ini menuntut penalaran, bukan hafalan. Label menunjukkan tujuan pembelajaran, level kognitif (<span class="tag c3">C3</span> menerapkan, <span class="tag c4">C4</span> menganalisis, <span class="tag c5">C5</span> mengevaluasi), dan indikator numerasi. Untuk soal C5, nilailah dulu pernyataannya dengan menghitung, jangan menebak.</div>
+  <div id="daftarKonsep"></div>
+</div>
+
+<div class="section">
+  <h2><i class="fa-solid fa-clipboard-question"></i> Latihan Mandiri Numerasi Geometri <span class="tag tp">TP 6</span></h2>
+  <div class="info" style="margin-bottom:16px">Setiap soal dikerjakan dalam <b>tiga langkah numerasi</b>: <span class="tag i1">Indikator 1</span> angka dan simbol, <span class="tag i2">Indikator 2</span> analisis informasi (teks, gambar, atau tabel), lalu <span class="tag i3">Indikator 3</span> menafsirkan hasil dan mengambil keputusan. Isi semua dengan caramu sendiri, tanyakan ke Gemini untuk dicek lewat petunjuk, lalu buka pembahasan.<br><b>Level soal:</b> <span class="tag c3">C3</span> menerapkan rumus pada konteks, <span class="tag c4">C4</span> menganalisis hubungan, informasi, dan perubahan ukuran, <span class="tag c5">C5</span> mengevaluasi pernyataan, strategi, atau hasil penyelesaian.</div>
   <div id="daftarSoal"></div>
 </div>
 
 <div class="section">
-  <h2><i class="fa-solid fa-box-open"></i> Balok di Sekitar Kita</h2>
+  <h2><i class="fa-solid fa-box-open"></i> Balok di Sekitar Kita <span class="tag tp">TP 6</span></h2>
   <p>Lemari, kotak susu, batu bata, dan buku adalah contoh benda berbentuk balok. Luas permukaan berguna untuk memperkirakan bahan (cat atau kertas pembungkus), sedangkan volume menunjukkan kapasitas isi.</p>
   <div class="grid">
     <div class="card"><h4>🥛 Kotak susu</h4>p=7, l=7, t=24 cm<br>V = 1.176 cm³ ≈ 1,18 liter</div>
@@ -199,31 +732,314 @@ dialog{width:calc(100% - 16px)}
     <div class="card"><h4>📱 Ponsel</h4>p=15, l=7, t=0,8 cm<br>V = 84 cm³</div>
     <div class="card"><h4>📚 Buku</h4>p=21, l=15, t=2 cm<br>V = 630 cm³</div>
   </div>
-  <div class="info" style="margin-top:14px"><b>Yuk berpikir!</b> Jika kamu punya kotak sepatu berbentuk balok, bagaimana cara menghitung banyak benda kecil berbentuk kubus satuan yang muat di dalamnya?</div>
-  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','dunia')">✨ Tanya GeoSMART AI</button></p>
+  <div class="info" style="margin-top:14px"><span class="tag i2">Indikator 2</span><b>Baca tabel ini:</b> bandingkan volume keempat benda. Buku bervolume 630 cm³, ponsel 84 cm³. Berapa kali lipat volume buku terhadap ponsel? 630 ÷ 84 = 7,5 kali. Padahal panjang buku hanya 21 ÷ 15 = 1,4 kali panjang ponsel, jadi perbandingan volume ditentukan oleh ketiga ukuran sekaligus.</div>
+  <div class="info" style="margin-top:14px"><span class="tag i3">Indikator 3</span><b>Yuk berpikir!</b> Kamu ingin membungkus sebuah kotak susu dengan kertas kado, lalu juga ingin tahu berapa mililiter susu yang muat di dalamnya. Untuk tiap keperluan, kamu menghitung luas permukaan atau volume? Mengapa?</div>
+  <p style="margin-top:12px"><button class="btn" onclick="bukaAI('materi','dunia')">✨ Tanya Gemini</button></p>
 </div>
 
 </div>
 
-<dialog id="aiDlg">
-  <div class="d-head"><h3 id="aiJudul">Tanya GeoSMART AI</h3></div>
+<dialog id="aiDlg" aria-labelledby="aiJudul">
+  <div class="d-head"><h3 id="aiJudul">Tanya Gemini</h3></div>
   <div class="d-body">
     <p id="aiKonteks" style="margin-top:0"></p>
+    <b style="font-size:.9rem">Pilih bantuan yang kamu butuhkan:</b>
+    <div class="lvl" id="aiLevel" role="group" aria-label="Tingkat bantuan AI"></div>
+    <p class="lvl-d" id="aiLevelD" role="status" aria-live="polite"></p>
     <label for="aiInput" id="aiLabel"></label>
     <textarea id="aiInput" oninput="cekInput()"></textarea>
-    <div class="msg" id="aiInfo"></div>
-    <div class="d-foot">
-      <button class="btn alt" onclick="document.getElementById('aiDlg').close()">Batal</button>
+    <div class="msg" id="aiInfo" role="status" aria-live="polite"></div>
+    <div id="aiPromptBox" hidden>
+      <label for="aiPrompt">Prompt (salin jika kolom Gemini tidak terisi otomatis)</label>
+      <textarea id="aiPrompt" readonly></textarea>
+      <button type="button" class="btn alt" onclick="salinUlang()">📋 Salin prompt</button>
+    </div>
+    <div class="d-foot" style="margin-top:10px">
+      <button class="btn alt" onclick="document.getElementById('aiDlg').close()">Tutup</button>
       <button class="btn" id="aiKirim" onclick="kirimAI()" disabled>Salin prompt &amp; buka Gemini</button>
     </div>
   </div>
 </dialog>
 
 <script>
+/* ===== MODAL TUJUAN ===== */
+document.getElementById('btnBukaTujuan').addEventListener('click',()=>document.getElementById('modalTujuan').showModal());
+document.getElementById('btnTutupTujuan').addEventListener('click',()=>document.getElementById('modalTujuan').close());
+
+/* ===== KEGIATAN 1: SUSUN JARING-JARING BALOK DI WEB ===== */
+(function(){
+  const COLS=20, ROWS=16, CS=22;                       // 1 petak = 1 cm
+  const UKURAN=[[5,4],[5,4],[5,3],[5,3],[4,3],[4,3]];  // p×l (alas, atas), p×t (depan, belakang), l×t (kiri, kanan)
+  const DASAR=['#fef3c7','#fef3c7','#dbeafe','#dbeafe','#dcfce7','#dcfce7'];
+  const NAMA_F=['Kiri','Kanan','Belakang','Depan','Alas','Atas'];                       // indeks = sumbu*2 + (maks?1:0)
+  const WARNA_F=['#fed7aa','#e9d5ff','#bfdbfe','#fef08a','#fecaca','#bbf7d0'];
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('jgSvg');
+  const palet=document.getElementById('jgPalet');
+  const infoPilih=document.getElementById('jgPilih');
+  const hitung=document.getElementById('jgHitung');
+  const hasilEl=document.getElementById('jgHasil');
+  const btnPeriksa=document.getElementById('jgPeriksa');
+
+  let pos=UKURAN.map(()=>null);   // {x,y,w,h} dalam petak
+  let pilih=0, rot=false, hasil=null;
+  let kursor={x:0,y:0};
+
+  function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+  const gGrid=el('g',{}), gP=el('g',{}), gG=el('g',{'pointer-events':'none'});
+  svg.appendChild(gGrid);svg.appendChild(gP);svg.appendChild(gG);
+  for(let i=0;i<=COLS;i++)gGrid.appendChild(el('line',{x1:i*CS,y1:0,x2:i*CS,y2:ROWS*CS,stroke:'#e2e8f0','stroke-width':1}));
+  for(let j=0;j<=ROWS;j++)gGrid.appendChild(el('line',{x1:0,y1:j*CS,x2:COLS*CS,y2:j*CS,stroke:'#e2e8f0','stroke-width':1}));
+
+  const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+  function dim(i){const u=UKURAN[i];return rot?{w:u[1],h:u[0]}:{w:u[0],h:u[1]}}
+  function setPesan(t,cls){hasilEl.textContent=t;hasilEl.className='jg-hasil'+(cls?' '+cls:'')}
+  function dapatTaruh(x,y,w,h){return pos.every(p=>!p||x+w<=p.x||p.x+p.w<=x||y+h<=p.y||p.y+p.h<=y)}
+  function anchor(cx,cy){const d=dim(pilih);return{x:clamp(cx,0,COLS-d.w),y:clamp(cy,0,ROWS-d.h),w:d.w,h:d.h}}
+
+  function gambarPalet(){
+    palet.innerHTML='';
+    UKURAN.forEach((u,i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='pk'+(pilih===i?' sel':'');
+      b.disabled=!!pos[i];
+      b.setAttribute('aria-pressed',pilih===i?'true':'false');
+      b.innerHTML='<span class="sw" style="width:'+(u[0]*5)+'px;height:'+(u[1]*5)+'px;background:'+DASAR[i]+'"></span>'+(i+1)+'. '+u[0]+' × '+u[1]+' cm'+(pos[i]?' (terpasang)':'');
+      b.addEventListener('click',()=>{pilih=i;rot=false;hasil=null;segarkan()});
+      palet.appendChild(b);
+    });
+  }
+  function gambarPotongan(){
+    gP.textContent='';
+    pos.forEach((p,i)=>{
+      if(!p)return;
+      const inf=hasil&&hasil.info?hasil.info[i]:null;
+      let fill=DASAR[i],stroke='#b45309',nama=null;
+      if(inf&&inf.bad){fill='#fca5a5';stroke='#dc2626'}
+      else if(inf&&inf.f>=0){fill=WARNA_F[inf.f];nama=NAMA_F[inf.f]}
+      gP.appendChild(el('rect',{x:p.x*CS+1,y:p.y*CS+1,width:p.w*CS-2,height:p.h*CS-2,fill:fill,stroke:stroke,'stroke-width':2,rx:3}));
+      const cx=(p.x+p.w/2)*CS, cy=(p.y+p.h/2)*CS;
+      const u=UKURAN[i];
+      const uk=u[0]+' × '+u[1]+' cm';
+      const base={x:cx,'text-anchor':'middle','pointer-events':'none',fill:'#1e2937'};
+      if(nama){
+        const t1=el('text',Object.assign({},base,{y:cy-3,'font-size':12,'font-weight':800}));t1.textContent=nama;
+        const t2=el('text',Object.assign({},base,{y:cy+12,'font-size':10}));t2.textContent=uk;
+        gP.appendChild(t1);gP.appendChild(t2);
+      }else{
+        const t=el('text',Object.assign({},base,{y:cy+4,'font-size':11,'font-weight':700}));t.textContent=uk;
+        gP.appendChild(t);
+      }
+    });
+  }
+  function gambarGhost(cx,cy){
+    gG.textContent='';
+    if(pilih===null)return;
+    const a=anchor(cx,cy);
+    const ok=dapatTaruh(a.x,a.y,a.w,a.h);
+    gG.appendChild(el('rect',{x:a.x*CS+1,y:a.y*CS+1,width:a.w*CS-2,height:a.h*CS-2,fill:ok?'rgba(245,158,11,.25)':'rgba(220,38,38,.25)',stroke:ok?'#b45309':'#dc2626','stroke-width':2,'stroke-dasharray':'5 3',rx:3}));
+  }
+  function segarkan(){
+    const n=pos.filter(Boolean).length;
+    gambarPalet();
+    gambarPotongan();
+    gG.textContent='';
+    hitung.textContent='Persegi panjang terpasang: '+n+' dari 6';
+    btnPeriksa.disabled=n===0;
+    if(pilih===null){infoPilih.textContent='Semua persegi panjang sudah terpasang. Ketuk satu persegi panjang di papan untuk melepasnya.'}
+    else{const d=dim(pilih);infoPilih.textContent='Terpilih: persegi panjang '+(pilih+1)+' ('+d.w+' × '+d.h+' cm, lebar × tinggi di layar). Ketuk papan untuk menempatkannya.'}
+  }
+
+  function titik(e){
+    const r=svg.getBoundingClientRect();
+    return{x:clamp(Math.floor((e.clientX-r.left)/r.width*COLS),0,COLS-1),y:clamp(Math.floor((e.clientY-r.top)/r.height*ROWS),0,ROWS-1)};
+  }
+  function klik(cx,cy){
+    hasil=null;
+    const k=pos.findIndex(p=>p&&cx>=p.x&&cx<p.x+p.w&&cy>=p.y&&cy<p.y+p.h);
+    if(k>=0){
+      pos[k]=null;pilih=k;rot=false;
+      setPesan('Persegi panjang dilepas. Pasang lagi di tempat lain.','');
+    }else if(pilih===null){
+      setPesan('Semua persegi panjang sudah terpasang. Ketuk salah satu persegi panjang untuk melepasnya jika ingin mengubah susunan.','no');
+    }else{
+      const a=anchor(cx,cy);
+      if(!dapatTaruh(a.x,a.y,a.w,a.h)){
+        setPesan('Di sini persegi panjang akan menimpa persegi panjang lain. Coba ketuk petak yang lain.','no');
+        segarkan();return;
+      }
+      pos[pilih]={x:a.x,y:a.y,w:a.w,h:a.h};
+      const next=pos.findIndex(p=>!p);
+      pilih=next<0?null:next;rot=false;
+      setPesan(pilih===null?'Semua persegi panjang sudah terpasang. Tekan Periksa & lipat.':'Bagus. Pasang persegi panjang berikutnya, sambungkan sisi dengan sisi.','');
+    }
+    segarkan();
+  }
+  function putar(){
+    if(pilih===null){setPesan('Pilih persegi panjang yang belum terpasang dulu pada palet.','no');return}
+    rot=!rot;segarkan();
+  }
+
+  /* Melipat rangkaian: tiap persegi panjang dipetakan ke ruang 3D dengan melipat 90° ke atas pada garis sambungnya. */
+  function lipat(){
+    const P=pos;
+    const base=(P[0].y<P[1].y||(P[0].y===P[1].y&&P[0].x<P[1].x))?0:1;   // Alas = persegi panjang 5×4 paling atas/kiri
+    function sambung(a,b){   // apakah b menempel pada a? kembalikan garis lipat
+      const A=P[a],B=P[b];
+      const ovY=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y);
+      const ovX=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x);
+      if(ovY>0&&A.x+A.w===B.x)return{v:true,c:B.x,kanan:true};
+      if(ovY>0&&B.x+B.w===A.x)return{v:true,c:A.x,kanan:false};
+      if(ovX>0&&A.y+A.h===B.y)return{v:false,c:B.y,kanan:true};
+      if(ovX>0&&B.y+B.h===A.y)return{v:false,c:A.y,kanan:false};
+      return null;
+    }
+    const M={};M[base]=p=>p;
+    const seen=new Set([base]),q=[base];
+    while(q.length){
+      const a=q.shift();
+      for(let b=0;b<6;b++){
+        if(seen.has(b))continue;
+        const s=sambung(a,b);
+        if(!s)continue;
+        seen.add(b);
+        const Ma=M[a],c=s.c;
+        let F;
+        if(s.v)F=s.kanan?(p=>[c-p[2],p[1],p[0]-c]):(p=>[c+p[2],p[1],c-p[0]]);
+        else F=s.kanan?(p=>[p[0],c-p[2],p[1]-c]):(p=>[p[0],c+p[2],c-p[1]]);
+        M[b]=p=>Ma(F(p));
+        q.push(b);
+      }
+    }
+    if(seen.size<6)return{terhubung:false};
+    const pts=P.map((p,i)=>[[p.x,p.y],[p.x+p.w,p.y],[p.x+p.w,p.y+p.h],[p.x,p.y+p.h]].map(c=>M[i]([c[0],c[1],0]).map(Math.round)));
+    const semua=[].concat.apply([],pts);
+    const mn=[0,1,2].map(k=>Math.min.apply(null,semua.map(p=>p[k])));
+    const mx=[0,1,2].map(k=>Math.max.apply(null,semua.map(p=>p[k])));
+    function wajah(ps){
+      for(let ax=0;ax<3;ax++){
+        const v=ps[0][ax];
+        if(ps.every(p=>p[ax]===v)&&(v===mn[ax]||v===mx[ax])){
+          const o=[0,1,2].filter(k=>k!==ax);
+          const penuh=o.every(k=>Math.min.apply(null,ps.map(p=>p[k]))===mn[k]&&Math.max.apply(null,ps.map(p=>p[k]))===mx[k]);
+          if(penuh)return ax*2+(v===mx[ax]?1:0);
+        }
+      }
+      return -1;
+    }
+    const f=pts.map(wajah);
+    const info=f.map((fi,i)=>({f:fi,bad:fi<0||f.filter(x=>x===fi).length>1}));
+    return{terhubung:true,info:info,ok:info.every(x=>!x.bad),f:f};
+  }
+
+  function periksa(){
+    const n=pos.filter(Boolean).length;
+    hasil=null;
+    if(n<6){
+      setPesan('Kamu baru memasang '+n+' dari 6 persegi panjang. Jaring-jaring balok terdiri dari enam persegi panjang: tiga pasang yang sama ukuran.','no');
+      segarkan();return;
+    }
+    const h=lipat();
+    if(!h.terhubung){
+      setPesan('Ada persegi panjang yang terpisah. Setiap persegi panjang harus bersambung dengan persegi panjang lain pada sisinya (bukan hanya pada sudutnya).','no');
+      segarkan();return;
+    }
+    hasil=h;
+    if(h.ok){
+      const uk=a=>{const i=h.f.indexOf(a);return UKURAN[i][0]+' × '+UKURAN[i][1]+' cm'};
+      setPesan('🎉 Berhasil! Rangkaianmu dapat dilipat menjadi balok. Keenam persegi panjang jatuh pada sisi yang berbeda: Alas dan Atas ('+uk(4)+'), Depan dan Belakang ('+uk(3)+'), Kiri dan Kanan ('+uk(0)+').','ok');
+    }else{
+      setPesan('Belum bisa dilipat menjadi balok. Persegi panjang berwarna merah akan bertumpuk pada sisi balok yang sama atau tidak pas dengan sisi balok, sehingga ada sisi balok yang tidak tertutup. Periksa juga apakah sisi yang bersambung sama panjang. Coba geser atau putar salah satu persegi panjang.','no');
+    }
+    segarkan();
+    gambarPotongan();
+  }
+
+  svg.addEventListener('pointermove',e=>{const t=titik(e);kursor=t;gambarGhost(t.x,t.y)});
+  svg.addEventListener('pointerleave',()=>{gG.textContent=''});
+  svg.addEventListener('click',e=>{const t=titik(e);kursor=t;klik(t.x,t.y)});
+  svg.addEventListener('focus',()=>gambarGhost(kursor.x,kursor.y));
+  svg.addEventListener('blur',()=>{gG.textContent=''});
+  svg.addEventListener('keydown',e=>{
+    const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(m){e.preventDefault();kursor={x:clamp(kursor.x+m[0],0,COLS-1),y:clamp(kursor.y+m[1],0,ROWS-1)};gambarGhost(kursor.x,kursor.y)}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();klik(kursor.x,kursor.y);gambarGhost(kursor.x,kursor.y)}
+    else if(e.key==='r'||e.key==='R'){e.preventDefault();putar();gambarGhost(kursor.x,kursor.y)}
+  });
+  document.getElementById('jgPutar').addEventListener('click',putar);
+  btnPeriksa.addEventListener('click',periksa);
+  document.getElementById('jgUlang').addEventListener('click',()=>{
+    pos=UKURAN.map(()=>null);pilih=0;rot=false;hasil=null;
+    setPesan('Pilih persegi panjang pada palet, lalu ketuk papan untuk mulai menyusun.','');
+    segarkan();
+  });
+  segarkan();
+})();
+
+/* ===== TABEL ISIAN (Kegiatan 3, 4, 6) ===== */
+function cekTabel(id){
+  const box=document.getElementById(id);
+  let n=0,benar=0,kosong=false;
+  box.querySelectorAll('input[data-a]').forEach(i=>{
+    n++;
+    const t=i.value.trim().replace(',','.');
+    i.classList.remove('ok','no');
+    if(t===''){kosong=true;return}
+    const ok=Math.abs(parseFloat(t)-parseFloat(i.dataset.a))<1e-9;
+    i.classList.add(ok?'ok':'no');
+    if(ok)benar++;
+  });
+  const r=box.querySelector('.res');
+  if(kosong){r.className='res no';r.textContent='Isi semua kotak dulu, baru tekan Periksa.';return}
+  if(benar===n){r.className='res ok';r.textContent='✅ Semua benar! Perhatikan pola pada tabel, lalu tulis kesimpulanmu.'}
+  else{r.className='res no';r.textContent='❌ '+benar+' dari '+n+' kotak benar. Periksa kotak berwarna merah, lalu coba lagi.'}
+}
+
+/* ===== KEGIATAN 4: SATU LAPIS KUBUS SATUAN ===== */
+(function(){
+  const rp=document.getElementById('vsP'),rl=document.getElementById('vsL'),rt=document.getElementById('vsT'),
+        g=document.getElementById('vsGrid'),t=document.getElementById('vsTeks');
+  function u(){
+    const p=+rp.value,l=+rl.value,h=+rt.value;
+    document.getElementById('vsPn').textContent=p;
+    document.getElementById('vsLn').textContent=l;
+    document.getElementById('vsTn').textContent=h;
+    g.style.gridTemplateColumns='repeat('+p+',22px)';
+    g.innerHTML='<span></span>'.repeat(p*l);
+    t.className='res';
+    t.textContent='Satu lapis berisi '+p+' × '+l+' = '+(p*l)+' kubus satuan. Ada '+h+' lapis seperti ini, jadi V = '+(p*l)+' × '+h+' = '+(p*l*h)+' kubus satuan.';
+  }
+  [rp,rl,rt].forEach(r=>r.addEventListener('input',u));u();
+})();
+
+/* ===== KEGIATAN 5: TABEL UKURAN YANG BISA DIUBAH ===== */
+(function(){
+  const rp=document.getElementById('nmP'),rl=document.getElementById('nmL'),rt=document.getElementById('nmT'),rk=document.getElementById('nmK'),
+        tb=document.getElementById('nmTabel'),tx=document.getElementById('nmTeks');
+  const fmt=n=>n.toLocaleString('id-ID');
+  const LP=(p,l,t)=>2*(p*l+p*t+l*t);
+  function u(){
+    const p=+rp.value,l=+rl.value,t=+rt.value,k=+rk.value;
+    document.getElementById('nmPv').textContent=p;
+    document.getElementById('nmLv').textContent=l;
+    document.getElementById('nmTv').textContent=t;
+    document.getElementById('nmKv').textContent=k;
+    const L1=LP(p,l,t),V1=p*l*t,L2=LP(p*k,l*k,t*k),V2=(p*k)*(l*k)*(t*k);
+    tb.innerHTML='<table class="tb"><thead><tr><th>Balok</th><th>Ukuran p × l × t (cm)</th><th>Luas permukaan (cm²)</th><th>Volume (cm³)</th></tr></thead><tbody>'
+      +'<tr><td>Awal</td><td>'+p+' × '+l+' × '+t+'</td><td>'+fmt(L1)+'</td><td>'+fmt(V1)+'</td></tr>'
+      +'<tr><td>Diperbesar</td><td class="sorot">'+(p*k)+' × '+(l*k)+' × '+(t*k)+'</td><td class="sorot">'+fmt(L2)+'</td><td class="sorot">'+fmt(V2)+'</td></tr>'
+      +'<tr><td>Perbandingan</td><td>× '+k+'</td><td>× '+(L2/L1)+'</td><td>× '+(V2/V1)+'</td></tr></tbody></table>';
+    tx.className='res';
+    tx.textContent='Ukuran '+k+' kali → luas permukaan '+k+' × '+k+' = '+(k*k)+' kali, volume '+k+' × '+k+' × '+k+' = '+(k*k*k)+' kali.';
+  }
+  [rp,rl,rt,rk].forEach(r=>r.addEventListener('input',u));u();
+})();
+
 /* ===== TAB TITIK SUDUT (gambar interaktif) ===== */
 const VT=[['A',50,180,28,196],['B',210,180,216,202],['C',290,140,316,146],['D',130,140,116,160],['E',50,80,26,76],['F',210,80,226,100],['G',290,40,314,30],['H',130,40,124,20]];
-const TITIK_HTML=`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;margin-bottom:14px">
-<svg viewBox="0 0 340 220" role="img" aria-label="Balok ABCD.EFGH dengan delapan titik sudut yang dapat ditandai" style="max-width:420px;width:100%;height:auto">
+const TITIK_HTML=`<div class="svgbox">
+<svg viewBox="0 0 340 220" role="img" aria-label="Balok ABCD.EFGH dengan delapan titik sudut yang dapat ditandai">
 <polygon points="50,180 210,180 210,80 50,80" fill="#eff6ff"/>
 <polygon points="50,80 210,80 290,40 130,40" fill="#dbeafe"/>
 <polygon points="210,180 290,140 290,40 210,80" fill="#bfdbfe"/>
@@ -236,48 +1052,53 @@ const TITIK_HTML=`<div style="background:#f8fafc;border:1px solid #e2e8f0;border
 <polyline points="50,180 130,140 290,140"/>
 <line x1="130" y1="140" x2="130" y2="40"/>
 </g>
-${VT.map(v=>`<g class="vtx" tabindex="0" role="button" aria-label="Titik sudut ${v[0]}" style="cursor:pointer;outline:none" onclick="togTitik(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togTitik(this)}"><circle cx="${v[1]}" cy="${v[2]}" r="11" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><text x="${v[3]}" y="${v[4]}" text-anchor="middle" dominant-baseline="central" style="font-weight:800;font-size:16px;fill:#1e2937;pointer-events:none">${v[0]}</text></g>`).join('')}
+${VT.map(v=>`<g class="vtx" tabindex="0" role="button" aria-label="Titik sudut ${v[0]}" onclick="togTitik(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togTitik(this)}"><circle cx="${v[1]}" cy="${v[2]}" r="11"/><text x="${v[3]}" y="${v[4]}" text-anchor="middle" dominant-baseline="central">${v[0]}</text></g>`).join('')}
 </svg>
 <div class="res" id="titikInfo">Titik sudut yang sudah ditandai: 0 dari 8</div>
 <button class="btn alt" onclick="resetTitik()">Ulangi</button>
 </div>`;
-function warnaTitik(g,on){
-  const c=g.querySelector('circle');
-  c.setAttribute('fill',on?'#f59e0b':'#fff');
-  c.setAttribute('stroke',on?'#b45309':'#2563eb');
-}
 function updTitik(){
-  const n=document.querySelectorAll('#titik .vtx[data-on="1"]').length;
+  const n=document.querySelectorAll('#titik .vtx.on').length;
   const r=document.getElementById('titikInfo');
   r.className='res'+(n===8?' ok':'');
   r.textContent=n===8?'✅ Semua 8 titik sudut sudah ditandai. Di setiap titik sudut, tiga rusuk bertemu.':'Titik sudut yang sudah ditandai: '+n+' dari 8';
 }
-function togTitik(g){const on=g.dataset.on!=='1';g.dataset.on=on?'1':'0';warnaTitik(g,on);updTitik()}
-function resetTitik(){document.querySelectorAll('#titik .vtx').forEach(g=>{g.dataset.on='0';warnaTitik(g,false)});updTitik()}
+function togTitik(g){g.classList.toggle('on');updTitik()}
+function resetTitik(){document.querySelectorAll('#titik .vtx.on').forEach(g=>g.classList.remove('on'));updTitik()}
 
-/* ===== EKSPLORASI ===== */
+/* ===== EKSPLORASI (tiap tab: Jelaskan, Pilihan Ganda, Numerasi dengan label indikator) ===== */
 const TABS=[
- {id:'sisi',nama:'Sisi',geo:'qcydmc6w',q1:'Setelah mengamati gambar, apa yang dimaksud dengan sisi balok menurutmu?',mc:[{q:'Berapa jumlah sisi yang membatasi sebuah balok?',o:['4 sisi','6 sisi','8 sisi'],a:1}]},
- {id:'rusuk',nama:'Rusuk',geo:'mmz3uhgw',q1:'Apa perbedaan rusuk dan sisi menurut pengamatanmu?',mc:[{q:'Berapa jumlah seluruh rusuk balok?',o:['8 rusuk','10 rusuk','12 rusuk'],a:2}]},
- {id:'titik',nama:'Titik Sudut',html:TITIK_HTML,info:'<b>Instruksi:</b> ketuk setiap titik sudut pada gambar balok ABCD.EFGH untuk menandainya, lalu hitung banyaknya.',q1:'Apa yang dimaksud dengan titik sudut menurutmu? Sebutkan nama-nama titik sudut pada balok ABCD.EFGH!',mc:[{q:'Berapa jumlah seluruh titik sudut balok?',o:['6','8','12'],a:1},{q:'Berapa rusuk yang bertemu pada setiap titik sudut balok?',o:['2 rusuk','3 rusuk','4 rusuk'],a:1}]},
- {id:'dsisi',nama:'Diagonal Sisi',geo:'h9v25zzn',q1:'Jelaskan di mana letak diagonal sisi pada sebuah sisi balok!',mc:[{q:'Setiap sisi memiliki 2 diagonal sisi. Berapa jumlah seluruhnya pada balok?',o:['6','12','24'],a:1}]},
- {id:'druang',nama:'Diagonal Ruang',geo:'mzv6nwtc',q1:'Apa yang dimaksud dengan diagonal ruang?',mc:[{q:'Berapa jumlah diagonal ruang pada balok?',o:['2','4','8'],a:1}]},
- {id:'bdiag',nama:'Bidang Diagonal',geo:'zsshstnw',q1:'Menurutmu, mengapa bidang ini disebut bidang diagonal?',mc:[{q:'Berapa jumlah bidang diagonal pada balok?',o:['4','6','12'],a:1}]},
- {id:'jaring',nama:'Jaring-jaring',geo:'rbfjuv72',q1:'Jelaskan dengan kata-katamu: bagaimana enam persegi panjang pada jaring-jaring terlipat menjadi balok?',
+ {id:'sisi',nama:'Sisi',tp:'TP 1',geo:'k4mued6m',q1:'Setelah mengamati gambar, apa yang dimaksud dengan sisi balok menurutmu? Bagaimana bentuk dan ukurannya?',jw:'Sisi balok adalah persegi panjang yang membatasi balok. Ada 6 sisi, dan sisi yang berhadapan berukuran sama.',mc:[{q:'Berapa jumlah sisi yang membatasi sebuah balok?',o:['4 sisi','6 sisi','8 sisi'],a:1},{q:'Sisi-sisi yang berhadapan pada balok memiliki ukuran ....',o:['Berbeda','Sama','Hanya sama pada sisi depan'],a:1}],
+  nm:{i:2,q:'Balok berukuran 6 cm × 4 cm × 3 cm. Sisi alasnya berbentuk persegi panjang 6 cm × 4 cm. Luas sisi alas adalah ....',o:['10 cm²','24 cm²','72 cm²'],a:1}},
+ {id:'rusuk',nama:'Rusuk',tp:'TP 1',geo:'mp4hwk8r',q1:'Apa perbedaan rusuk dan sisi menurut pengamatanmu? Ada berapa kelompok rusuk, dan bagaimana panjangnya?',jw:'Sisi adalah bidang persegi panjang, sedangkan rusuk adalah garis tempat dua sisi bertemu. Ada 12 rusuk: 4 rusuk panjang, 4 rusuk lebar, dan 4 rusuk tinggi, dan rusuk dalam satu kelompok sama panjang.',mc:[{q:'Berapa jumlah seluruh rusuk balok?',o:['8 rusuk','10 rusuk','12 rusuk'],a:2},{q:'Berapa banyak rusuk tinggi (tegak) pada balok?',o:['2 rusuk','4 rusuk','8 rusuk'],a:1}],
+  nm:{i:1,q:'Kerangka balok dibuat dari kawat dengan p = 10 cm, l = 6 cm, t = 4 cm. Panjang kawat yang diperlukan, 4(p + l + t), adalah ....',o:['40 cm','80 cm','240 cm'],a:1}},
+ {id:'titik',nama:'Titik Sudut',tp:'TP 1',html:TITIK_HTML,info:'<b>Instruksi:</b> ketuk setiap titik sudut pada gambar balok ABCD.EFGH untuk menandainya, lalu hitung banyaknya.',q1:'Apa yang dimaksud dengan titik sudut menurutmu? Sebutkan nama-nama titik sudut pada balok ABCD.EFGH!',jw:'Titik sudut adalah titik temu rusuk-rusuk balok (tiga rusuk bertemu di setiap titik sudut). Titik sudutnya adalah A, B, C, D, E, F, G, dan H.',mc:[{q:'Berapa jumlah seluruh titik sudut balok?',o:['6','8','12'],a:1},{q:'Berapa rusuk yang bertemu pada setiap titik sudut balok?',o:['2 rusuk','3 rusuk','4 rusuk'],a:1}],
+  nm:{i:2,q:'Tabel: 8 titik sudut, di tiap titik bertemu 3 rusuk, dan tiap rusuk punya 2 ujung. Dari data ini, banyak rusuk = 8 × 3 ÷ 2 = ....',o:['10','12','24'],a:1}},
+ {id:'dsisi',nama:'Diagonal Sisi',tp:'TP 2',geo:'w4kqvtty',q1:'Jelaskan di mana letak diagonal sisi pada sebuah sisi balok! Mengapa garis itu bukan rusuk?',jw:'Diagonal sisi terletak pada satu sisi dan menghubungkan dua titik sudut yang berseberangan pada sisi itu, contoh BG pada sisi CBFG. Garis itu bukan rusuk karena bukan tepi sisi, melainkan memotong bagian dalam sisi.',mc:[{q:'Setiap sisi memiliki 2 diagonal sisi. Berapa jumlah seluruhnya pada balok?',o:['6','12','24'],a:1}],
+  nm:{i:3,q:'Reni ingin memasang satu tali pada setiap diagonal sisi balok kardus. Ia hanya punya 10 tali. Kesimpulan yang tepat adalah ....',o:['Cukup, sisa 2 tali','Tidak cukup, kurang 2 tali','Cukup, pas 10 tali'],a:1}},
+ {id:'druang',nama:'Diagonal Ruang',tp:'TP 2',geo:'wxpnps8g',q1:'Apa yang dimaksud dengan diagonal ruang? Apa bedanya dengan diagonal sisi?',jw:'Diagonal ruang menghubungkan dua titik sudut yang berhadapan dan tidak terletak pada satu sisi yang sama, melewati bagian dalam balok, contoh EC. Diagonal sisi menghubungkan dua titik sudut yang berada pada satu sisi.',mc:[{q:'Berapa jumlah diagonal ruang pada balok?',o:['2','4','8'],a:1},{q:'Garis EC termasuk ....',o:['Rusuk','Diagonal sisi','Diagonal ruang'],a:2}],
+  nm:{i:3,q:'Sebuah model balok transparan akan diberi benang pada setiap diagonal ruang. Tersedia 6 benang. Keputusan yang tepat adalah ....',o:['Tidak cukup, kurang 2','Cukup, sisa 2 benang','Cukup, pas 6 benang'],a:1}},
+ {id:'bdiag',nama:'Bidang Diagonal',tp:'TP 2',geo:'qwtrmqh8',q1:'Menurutmu, mengapa bidang ini disebut bidang diagonal? Garis apa saja yang ada pada bidang ini?',jw:'Bidang ini disebut bidang diagonal karena dibuat oleh diagonal-diagonal balok. Contoh DBFH memuat dua diagonal sisi (DB dan FH) dan dua diagonal ruang (DF dan BH). Bentuknya persegi panjang.',mc:[{q:'Berapa jumlah bidang diagonal pada balok?',o:['4','6','12'],a:1},{q:'Bidang diagonal pada balok berbentuk ....',o:['Persegi','Persegi panjang','Segitiga'],a:1}],
+  nm:{i:2,q:'Tiap bidang diagonal memuat 2 diagonal ruang, dan tiap diagonal ruang berada pada 3 bidang diagonal. Dari 6 bidang diagonal, banyak diagonal ruang = 6 × 2 ÷ 3 = ....',o:['3','4','12'],a:1}},
+ {id:'jaring',nama:'Jaring-jaring',tp:'TP 3',geo:'wcpbvkhs',q1:'Jelaskan dengan kata-katamu: bagaimana enam persegi panjang pada jaring-jaring terlipat menjadi balok?',jw:'Enam persegi panjang saling bersambung pada sisinya. Saat dilipat pada sambungan antarpersegi panjang, tiap persegi panjang menjadi satu sisi balok (alas, atas, depan, belakang, kiri, kanan) tanpa ada yang bertumpuk.',
   info:'<b>Instruksi:</b> geser slider p, l, t untuk mengubah panjang, lebar, dan tinggi balok; geser slider “j” untuk melihat jaring-jaring terbuka dan tertutup.',
   mc:[{q:'Jika sisi EFGH (atas) dijadikan alas, sisi mana yang menjadi tutup (atas)?',o:['ABCD','ABFE','BCFG'],a:0},
-      {q:'Jika ABCD adalah alas dan ABFE adalah sisi depan, sisi mana yang menjadi belakang?',o:['CDHG','ADEH','BCFG'],a:0}]}
+      {q:'Jika ABCD adalah alas dan ABFE adalah sisi depan, sisi mana yang menjadi belakang?',o:['CDHG','ADEH','BCFG'],a:0},
+      {q:'Jaring-jaring kotak berbentuk balok tanpa tutup terdiri dari ... persegi panjang.',o:['4','5','6'],a:1}],
+  nm:{i:1,q:'Kotak balok tanpa tutup 5 cm × 4 cm × 3 cm dibuat dari karton (tutup 5 × 4 tidak dibuat). Luas karton yang diperlukan adalah ....',o:['94 cm²','74 cm²','54 cm²'],a:1}}
 ];
-const IFR='/width/500/height/625/rc/false/ai/false';
+const IFR='/width/1000/height/650/allowUpscale=true/rc=false/ai=false/sdz=false/smb=false/stb=false/stbh=false/ld=false/sri=false';
 document.getElementById('tabMenu').innerHTML=TABS.map((t,i)=>`<button class="${i?'':'active'}" onclick="openTab(this,'${t.id}')">${t.nama}</button>`).join('');
 document.getElementById('tabBody').innerHTML=TABS.map((t,i)=>`
  <div id="${t.id}" class="tab-content ${i?'':'active'}">
   ${t.html?t.html:`<div class="iframe-wrapper"><iframe src="https://www.geogebra.org/material/iframe/id/${t.geo}${IFR}"></iframe></div>`}
   ${t.info?`<div class="info" style="margin-bottom:12px">${t.info}</div>`:''}
-  <h4 style="color:#b45309;margin:8px 0 0">🧠 Aktivitas 1: Analisis</h4>
+  <h4 style="color:#b45309;margin:8px 0 0"><span class="tag tp">${t.tp}</span>🧠 Aktivitas 1: Jelaskan</h4>
   <p style="margin:4px 0">${t.q1}</p>
   <textarea placeholder="Ketik jawabanmu di sini..."></textarea>
+  <details class="jawab-detail" style="margin-bottom:10px"><summary>Lihat contoh jawaban setelah mencoba</summary><p>${t.jw}</p></details>
   ${t.mc.map((m,j)=>`<h4 style="color:#b45309;margin:8px 0 0">✍️ Aktivitas ${j+2}: Pilihan Ganda</h4><p style="margin:4px 0">${m.q}</p><div>${m.o.map((o,k)=>`<button class="opt" onclick="pilih(this,${m.a===k})">${o}</button>`).join('')}</div><div class="res"></div>`).join('')}
+  ${t.nm?`<h4 style="color:#b45309;margin:8px 0 0"><span class="tag i${t.nm.i}">Indikator ${t.nm.i}</span>🔢 Aktivitas ${t.mc.length+2}: Numerasi</h4><p style="margin:4px 0">${t.nm.q}</p><div>${t.nm.o.map((o,k)=>`<button class="opt" onclick="pilih(this,${t.nm.a===k})">${o}</button>`).join('')}</div><div class="res"></div>`:''}
  </div>`).join('');
 function openTab(btn,id){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('#tabMenu button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
 function pilih(btn,benar){
@@ -286,44 +1107,70 @@ function pilih(btn,benar){
   btn.classList.add(benar?'ok':'no');
   const r=box.nextElementSibling;
   r.className='res '+(benar?'ok':'no');
-  r.textContent=benar?'✅ Benar!':'❌ Belum tepat. Amati kembali visualisasi GeoGebra di atas, lalu coba jelaskan alasannya.';
+  r.textContent=benar?'✅ Benar!':'❌ Belum tepat. Baca kembali materinya atau amati visualisasi, lalu coba jelaskan alasannya.';
 }
 
-/* ===== LATIHAN ===== */
-const SOAL=[
- {j:'Akuarium',f:'Volume',t:'Sebuah akuarium berbentuk balok memiliki panjang 80 cm, lebar 40 cm, dan tinggi 50 cm. Jika diisi air hingga penuh, berapa liter volume air di dalamnya? (1 liter = 1.000 cm³)',
-  a:'V = p × l × t = 80 × 40 × 50 = 160.000 cm³; 160.000 ÷ 1.000 = 160 liter.',n:'Informasi yang dipakai: p, l, t, dan 1 liter = 1.000 cm³. Yang ditanyakan dalam liter, sehingga cm³ harus dikonversi.',k:'Akuarium dapat menampung 160 liter air saat penuh.'},
- {j:'Kolam Renang',f:'Volume',t:'Kolam renang berbentuk balok berukuran panjang 10 m, lebar 5 m, dan tinggi 1,2 m. Berapa liter air paling banyak yang dapat ditampung kolam tersebut?',
-  a:'V = 10 × 5 × 1,2 = 60 m³ = 60.000 dm³ = 60.000 liter.',n:'Ukuran sudah dalam satuan yang sama (m). Kapasitas paling banyak sama dengan volume kolam, dan 1 m³ = 1.000 liter.',k:'Kolam menampung paling banyak 60.000 liter air.'},
- {j:'Ruang Kelas',f:'Volume',t:'Ruang kelas berbentuk balok dengan panjang 7 m, lebar 6 m, dan tinggi 3,5 m. Berdasarkan percobaan, seseorang dapat tinggal nyaman dalam ruangan jika memiliki 4 m³ udara. Berapa banyak maksimal orang yang dapat menempati kelas tersebut?',
-  a:'V = 7 × 6 × 3,5 = 147 m³; banyak orang = 147 ÷ 4 = 36,75.',n:'Syarat tiap orang 4 m³ udara, sehingga banyak orang = volume ruang ÷ 4. Tinggi ruang ikut dipakai karena udara mengisi seluruh ruang.',k:'Banyak orang harus bilangan bulat dan dibulatkan ke bawah: maksimal 36 orang (37 orang berarti kurang dari 4 m³ per orang).'},
- {j:'Keramik Kolam',f:'Luas permukaan',t:'Bagian dalam kolam renang (alas dan empat dinding) berukuran 10 m × 5 m × 1,2 m akan ditutup keramik 20 cm × 20 cm. Satu dus berisi 12 keramik. Berapa dus yang perlu dibeli?',
-  a:'Luas = 10×5 + 2×10×1,2 + 2×5×1,2 = 50 + 24 + 12 = 86 m² = 860.000 cm². Keramik = 860.000 ÷ 400 = 2.150. Dus = 2.150 ÷ 12 ≈ 179,17.',n:'Yang ditutup hanya alas dan empat dinding (tanpa tutup), jadi bukan seluruh enam sisi. Satuan kolam (m) dan keramik (cm) harus disamakan, dan keramik dijual per dus.',k:'Dibeli 180 dus (dibulatkan ke atas agar seluruh permukaan tertutup).'},
- {j:'Cat Lemari',f:'Luas permukaan',t:'Lemari berbentuk balok berukuran p = 120 cm, l = 60 cm, t = 200 cm. Pak Joko akan mengecat seluruh permukaan lemari. Berapa m² luas yang akan dicat? (1 m² = 10.000 cm²)',
-  a:'L = 2(120×60 + 120×200 + 60×200) = 2(7.200 + 24.000 + 12.000) = 86.400 cm² = 8,64 m².',n:'Seluruh permukaan dicat, sehingga yang dihitung enam sisi. Ukuran dalam cm sedangkan jawaban diminta m².',k:'Luas permukaan lemari yang dicat adalah 8,64 m².'},
- {j:'Dua Kotak Kado',f:'Volume dan luas permukaan',hots:1,t:'Toko kado menjual dua kotak dengan bahan kertas kado yang sama. Kotak A: 20 cm × 15 cm × 10 cm. Kotak B: 25 cm × 12 cm × 10 cm. Jika ingin menghemat kertas kado, kotak mana yang dipilih? Buktikan dengan perhitungan!',
-  a:'Kotak A: V = 3.000 cm³, L = 2(300 + 200 + 150) = 1.300 cm². Kotak B: V = 3.000 cm³, L = 2(300 + 250 + 120) = 1.340 cm².',n:'Volume kedua kotak sama, sehingga pembandingnya luas permukaan, karena kertas kado menutupi permukaan, bukan isi.',k:'Pilih kotak A karena memerlukan kertas kado 40 cm² lebih sedikit.'}
+/* ===== LATIHAN PEMAHAMAN KONSEP (TP 1-6, dengan label indikator) ===== */
+const KONSEP=[
+ {tp:'TP 1',c:2,q:'Pada balok ABCD.EFGH, sisi yang berhadapan dengan sisi ABFE (depan) adalah ....',o:['CBFG','DCGH','EFGH'],a:1},
+ {tp:'TP 1',c:3,i:1,q:'Kerangka balok berukuran 12 cm × 8 cm × 6 cm dibuat dari kawat tanpa sisa. Panjang kawat yang diperlukan adalah ....',o:['52 cm','104 cm','208 cm'],a:1},
+ {tp:'TP 2',c:4,i:2,q:'Dari titik A terdapat 3 diagonal sisi dan 1 diagonal ruang. Dengan menghitung dari kedelapan titik sudut (tiap diagonal terhitung dua kali), banyak seluruh diagonal sisi dan diagonal ruang balok adalah ....',o:['32','16','24'],a:1},
+ {tp:'TP 3',c:4,i:2,q:'Rangkaian enam persegi panjang manakah yang pasti BUKAN jaring-jaring balok?',o:['Empat persegi panjang berjajar, dengan satu persegi panjang di atas dan satu di bawah persegi panjang kedua','Lima persegi panjang berjajar ditambah satu persegi panjang di atasnya','Susunan tangga: dua persegi panjang, dua persegi panjang, dua persegi panjang'],a:1},
+ {tp:'TP 3',c:5,i:3,q:'Dina menyusun enam persegi panjang menjadi kotak 2 × 3 dan berkata: “Pasti ini jaring-jaring balok, karena jumlahnya enam persegi panjang.” Penilaian yang tepat adalah ....',o:['Benar, karena enam persegi panjang pasti cukup membentuk balok','Salah, karena ada empat persegi panjang yang berkumpul di satu titik sehingga tidak dapat dilipat menjadi balok','Salah, karena jaring-jaring balok harus terdiri dari delapan persegi panjang'],a:1},
+ {tp:'TP 4',c:3,i:1,q:'Kardus berbentuk balok berukuran 20 cm × 10 cm × 5 cm dibungkus kertas tanpa sisa dan tanpa lipatan. Luas kertas yang diperlukan adalah ....',o:['350 cm²','700 cm²','1.000 cm²'],a:1},
+ {tp:'TP 4',c:4,i:2,q:'Balok beralas persegi dengan sisi 6 cm dan tinggi 4 cm. Luas permukaan balok tersebut adalah ....',o:['144 cm²','168 cm²','192 cm²'],a:1},
+ {tp:'TP 4',c:5,i:3,q:'Panjang, lebar, dan tinggi sebuah balok semuanya diperbesar 2 kali. Budi berkata: “Luas permukaannya juga menjadi 2 kali.” Penilaian yang tepat adalah ....',o:['Benar, karena ukuran dan luas permukaan berubah sama besar','Salah, luas permukaan menjadi 4 kali karena tiap luas persegi panjang memuat perkalian dua ukuran','Salah, luas permukaan menjadi 8 kali'],a:1},
+ {tp:'TP 5',c:3,i:1,q:'Bak berbentuk balok berukuran 50 cm × 40 cm × 30 cm diisi air sampai penuh. Banyak air dalam bak adalah ....',o:['6 liter','60 liter','600 liter'],a:1},
+ {tp:'TP 5',c:4,i:2,q:'Sebuah balok bervolume 120 cm³ dengan alas berukuran 6 cm × 4 cm. Tinggi balok tersebut adalah ....',o:['4 cm','5 cm','6 cm'],a:1},
+ {tp:'TP 5',c:5,i:3,q:'Balok berukuran 5 cm × 4 cm × 3 cm tingginya ditambah 2 cm. Rina berkata: “Volumenya bertambah 2 cm³ karena tinggi bertambah 2 cm.” Penilaian yang tepat adalah ....',o:['Benar, volume bertambah 2 cm³','Salah, volume bertambah 40 cm³ karena 5 × 4 × 5 − 5 × 4 × 3 = 100 − 60','Salah, volume bertambah 20 cm³'],a:1},
+ {tp:'TP 6',c:5,i:3,q:'Kotak A berukuran 10 × 8 × 5 cm (L = 340 cm², V = 400 cm³) dan kotak B berukuran 20 × 16 × 10 cm (L = 1.360 cm², V = 3.200 cm³). Ani berkata: “Kotak B lebih hemat karton per satuan isi.” Penilaian yang tepat adalah ....',o:['Benar, kotak B memakai 0,425 cm² karton per cm³ isi, sedangkan kotak A 0,85 cm²','Salah, kotak A lebih hemat karena kartonnya lebih sedikit','Salah, keduanya sama hemat karena bentuknya sama'],a:0}
 ];
-const LANG=[['🔢 Angka dan simbol','Tulis yang diketahui, rumus yang kamu pakai, dan perhitunganmu...'],['🔍 Analisis informasi','Informasi apa yang kamu pakai dan mengapa? Adakah satuan yang perlu disamakan?'],['💡 Kesimpulan','Tulis kesimpulan sesuai konteks soal, lengkap dengan satuan...']];
+document.getElementById('daftarKonsep').innerHTML=KONSEP.map((k,i)=>`
+ <div class="konsep"><p><span class="tag tp">${k.tp}</span><span class="tag c${k.c}">C${k.c}</span>${k.i?`<span class="tag i${k.i}">Indikator ${k.i}</span>`:''}<b>${i+1}.</b> ${k.q}</p>
+ <div>${k.o.map((o,j)=>`<button class="opt" onclick="pilih(this,${k.a===j})">${o}</button>`).join('')}</div><div class="res"></div></div>`).join('');
+
+/* ===== LATIHAN MANDIRI NUMERASI ===== */
+const SOAL=[
+ {c:3,j:'Akuarium',f:'Volume',t:'Sebuah akuarium berbentuk balok memiliki panjang 80 cm, lebar 40 cm, dan tinggi 50 cm. Jika diisi air hingga penuh, berapa liter volume air di dalamnya? (1 liter = 1.000 cm³) Apakah akuarium itu cukup untuk menampung 100 liter air?',
+  a:'V = p × l × t = 80 × 40 × 50 = 160.000 cm³; 160.000 ÷ 1.000 = 160 liter.',n:'Informasi yang dipakai: p, l, t, dan 1 liter = 1.000 cm³. Yang ditanyakan dalam liter, sehingga cm³ harus dikonversi, lalu hasilnya dibandingkan dengan 100 liter.',k:'Akuarium dapat menampung 160 liter air saat penuh, jadi cukup untuk 100 liter (masih ada sisa 60 liter).'},
+ {c:3,j:'Kolam Renang',f:'Volume',t:'Kolam renang berbentuk balok berukuran panjang 10 m, lebar 5 m, dan tinggi 1,2 m. Berapa liter air paling banyak yang dapat ditampung kolam tersebut?',
+  a:'V = 10 × 5 × 1,2 = 60 m³ = 60.000 dm³ = 60.000 liter.',n:'Ukuran sudah dalam satuan yang sama (m). Kapasitas paling banyak sama dengan volume kolam, dan 1 m³ = 1.000 liter.',k:'Kolam menampung paling banyak 60.000 liter air.'},
+ {c:3,j:'Cat Lemari',f:'Luas permukaan',t:'Lemari berbentuk balok berukuran p = 120 cm, l = 60 cm, t = 200 cm. Pak Joko akan mengecat seluruh permukaan lemari. Berapa m² luas yang akan dicat? (1 m² = 10.000 cm²)',
+  a:'L = 2(120×60 + 120×200 + 60×200) = 2(7.200 + 24.000 + 12.000) = 86.400 cm² = 8,64 m².',n:'Seluruh permukaan dicat, sehingga yang dihitung enam sisi. Ukuran dalam cm sedangkan jawaban diminta m².',k:'Luas permukaan lemari yang dicat adalah 8,64 m².'},
+ {c:4,j:'Ruang Kelas',f:'Volume · informasi dan pembulatan',t:'Ruang kelas berbentuk balok dengan panjang 7 m, lebar 6 m, dan tinggi 3,5 m. Berdasarkan percobaan, seseorang dapat tinggal nyaman dalam ruangan jika memiliki 4 m³ udara. Berapa banyak maksimal orang yang dapat menempati kelas tersebut?',
+  a:'V = 7 × 6 × 3,5 = 147 m³; banyak orang = 147 ÷ 4 = 36,75.',n:'Syarat tiap orang 4 m³ udara, sehingga banyak orang = volume ruang ÷ 4. Tinggi ruang ikut dipakai karena udara mengisi seluruh ruang.',k:'Banyak orang harus bilangan bulat dan dibulatkan ke bawah: maksimal 36 orang (37 orang berarti kurang dari 4 m³ per orang).'},
+ {c:4,j:'Keramik Kolam',f:'Luas permukaan',t:'Bagian dalam kolam renang (alas dan empat dinding) berukuran 10 m × 5 m × 1,2 m akan ditutup keramik 20 cm × 20 cm. Satu dus berisi 12 keramik. Berapa dus yang perlu dibeli?',
+  a:'Luas = 10×5 + 2×10×1,2 + 2×5×1,2 = 50 + 24 + 12 = 86 m² = 860.000 cm². Keramik = 860.000 ÷ 400 = 2.150. Dus = 2.150 ÷ 12 ≈ 179,17.',n:'Yang ditutup hanya alas dan empat dinding (tanpa tutup), jadi bukan seluruh enam sisi. Satuan kolam (m) dan keramik (cm) harus disamakan, dan keramik dijual per dus.',k:'Dibeli 180 dus (dibulatkan ke atas agar seluruh permukaan tertutup).'},
+ {c:4,j:'Wadah Beras',f:'Volume · informasi berlebih',t:'Pak Rudi membeli wadah beras berbentuk balok dengan ukuran bagian dalam 40 cm × 30 cm × 25 cm seharga Rp150.000. Wadah itu diisi beras sampai penuh. Satu liter beras beratnya 0,8 kg, dan Pak Rudi membutuhkan 20 kg beras untuk satu bulan. Apakah wadah itu cukup untuk kebutuhan sebulan? (1 liter = 1.000 cm³)',
+  a:'V = 40 × 30 × 25 = 30.000 cm³ = 30 liter. Berat beras = 30 × 0,8 = 24 kg.',n:'Informasi yang dipakai: ukuran wadah, 1 liter = 1.000 cm³, 0,8 kg per liter, dan kebutuhan 20 kg. Harga Rp150.000 tidak diperlukan untuk menjawab. Volume (cm³) harus dikonversi ke liter terlebih dahulu.',k:'Wadah menampung 24 kg beras, lebih dari 20 kg, jadi cukup untuk kebutuhan sebulan (sisa 4 kg).'},
+ {c:5,j:'Memilih Kemasan dari Tabel',f:'Tabel · keputusan',t:'Toko kemasan menjual tiga kotak balok pada tabel berikut.<table class="tb"><tr><th>Kotak</th><th>Ukuran (cm)</th><th>Harga</th></tr><tr><td>P</td><td>20 × 10 × 10</td><td>Rp15.000</td></tr><tr><td>Q</td><td>30 × 20 × 10</td><td>Rp25.000</td></tr><tr><td>R</td><td>40 × 30 × 20</td><td>Rp50.000</td></tr></table>Bu Sari ingin menyimpan 5 liter minyak goreng dalam satu kotak (1 liter = 1.000 cm³). Kotak mana yang sebaiknya dibeli agar muat dan paling murah?',
+  a:'V kotak P = 20 × 10 × 10 = 2.000 cm³ = 2 liter. V kotak Q = 30 × 20 × 10 = 6.000 cm³ = 6 liter. V kotak R = 40 × 30 × 20 = 24.000 cm³ = 24 liter.',n:'Informasi dari tabel: ukuran dan harga. Volume harus dihitung dari ukuran lalu dikonversi ke liter, kemudian dibandingkan dengan kebutuhan 5 liter. Kotak yang memenuhi syarat (muat) baru dibandingkan harganya.',k:'Kotak P (2 liter) tidak muat. Kotak Q (6 liter) dan R (24 liter) muat. Dipilih kotak Q karena muat dan lebih murah (Rp25.000 dibanding Rp50.000).'},
+ {c:5,j:'Dua Kotak Kado',f:'Volume dan luas permukaan',hots:1,t:'Toko kado menjual dua kotak dengan bahan kertas kado yang sama. Kotak A: 20 cm × 15 cm × 10 cm. Kotak B: 25 cm × 12 cm × 10 cm. Jika ingin menghemat kertas kado, kotak mana yang dipilih? Buktikan dengan perhitungan!',
+  a:'Kotak A: V = 3.000 cm³, L = 2(300 + 200 + 150) = 1.300 cm². Kotak B: V = 3.000 cm³, L = 2(300 + 250 + 120) = 1.340 cm².',n:'Volume kedua kotak sama, sehingga pembandingnya luas permukaan, karena kertas kado menutupi permukaan, bukan isi.',k:'Pilih kotak A karena memerlukan kertas kado 40 cm² lebih sedikit.'},
+ {c:4,j:'Volume Sama, Luas Sama?',f:'Perbandingan dua balok · analisis hubungan',hots:1,t:'Balok P berukuran 8 cm × 4 cm × 3 cm dan balok Q berukuran 6 cm × 4 cm × 4 cm mempunyai volume yang sama. Andi berkata: “Karena volumenya sama, kedua kotak pasti memerlukan karton yang sama banyak.” Analisislah dengan menghitung, lalu tentukan kotak mana yang memerlukan karton lebih sedikit.',
+  a:'Volume P = 8 × 4 × 3 = 96 cm³. Volume Q = 6 × 4 × 4 = 96 cm³. Luas permukaan P = 2(32 + 24 + 12) = 136 cm². Luas permukaan Q = 2(24 + 24 + 16) = 128 cm².',n:'Volume sama tidak menjamin luas permukaan sama, karena luas permukaan bergantung pada bentuk (perbandingan panjang, lebar, tinggi), bukan hanya pada isi. Yang dibandingkan adalah dua luas permukaan dengan satuan yang sama (cm²).',k:'Pernyataan Andi salah. Balok P memerlukan 136 cm², balok Q 128 cm², jadi balok Q lebih hemat 8 cm². Bentuk yang lebih mendekati kubus cenderung memakai bahan lebih sedikit.'},
+ {c:5,j:'Menilai Penyelesaian Tono',f:'Luas permukaan · evaluasi hasil penyelesaian',hots:1,t:'Tono diminta menghitung luas kertas untuk membungkus kotak hadiah berbentuk balok berukuran 30 cm × 20 cm × 10 cm (anggap tanpa lipatan). Penyelesaian Tono: “V = p × l × t = 30 × 20 × 10 = 6.000 cm². Jadi kertas yang diperlukan 6.000 cm².” Kertas yang tersedia seluas 2.500 cm². Evaluasilah penyelesaian Tono: temukan kesalahannya, perbaiki, lalu putuskan apakah kertas yang tersedia cukup.',
+  a:'Bahan pembungkus berkaitan dengan luas permukaan: L = 2(30×20 + 30×10 + 20×10) = 2(600 + 300 + 200) = 2.200 cm².',n:'Kesalahan Tono: (1) memakai rumus volume padahal yang ditanya luas permukaan (bahan pembungkus), (2) hasil rumus V seharusnya berstatuan cm³, sehingga satuan cm² yang ia tulis tidak cocok dengan rumus yang dipakai. Kertas harus dibandingkan dengan luas yang benar.',k:'Penyelesaian Tono keliru. Luas kertas yang diperlukan 2.200 cm², jadi kertas 2.500 cm² cukup (sisa 300 cm²). Berdasarkan hitungan Tono (6.000 cm²), kertas tampak tidak cukup, sehingga keputusannya juga salah.'}
+];
+const LANG=[['🔢 Angka dan simbol','Tulis yang diketahui, rumus yang kamu pakai, dan perhitunganmu...',1],['🔍 Analisis informasi','Informasi apa yang kamu pakai dan mengapa? Adakah satuan yang perlu disamakan?',2],['💡 Kesimpulan','Tulis kesimpulan, keputusan, atau penilaianmu beserta alasan matematis dan satuan...',3]];
 document.getElementById('daftarSoal').innerHTML=SOAL.map((s,i)=>`
  <div class="soal">
-  <h4>${i+1}. ${s.j}<span class="tag${s.hots?' hots':''}">${s.hots?'HOTS · ':''}${s.f}</span></h4>
-  <p style="margin:4px 0 8px">${s.t}</p>
-  ${LANG.map((l,j)=>`<label for="a${i}_${j}">${j+1}. ${l[0]}</label><textarea id="a${i}_${j}" style="min-height:60px" placeholder="${l[1]}"></textarea>`).join('')}
+  <h4>${i+1}. ${s.j}<span class="tag c${s.c}">C${s.c}</span><span class="tag${s.hots?' hots':''}">${s.hots?'HOTS · ':''}${s.f}</span></h4>
+  <div style="margin:4px 0 8px">${s.t}</div>
+  ${LANG.map((l,j)=>`<label for="a${i}_${j}"><span class="tag i${l[2]}">Indikator ${l[2]}</span>${j+1}. ${l[0]}</label><textarea id="a${i}_${j}" style="min-height:60px" placeholder="${l[1]}"></textarea>`).join('')}
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <button class="btn" onclick="bukaAI('latihan',${i})">✨ Konsultasi dengan GeoSMART AI</button>
+    <button class="btn" onclick="bukaAI('latihan',${i})">✨ Tanya Gemini</button>
     <button class="btn alt" onclick="lihatPemb(${i})">Lihat pembahasan</button>
   </div>
   <div class="msg" id="m${i}"></div>
   <div class="pemb" id="p${i}" hidden><b>Pembahasan:</b>
-   <p style="margin:6px 0"><b>🔢 Angka dan simbol:</b> ${s.a}</p>
-   <p style="margin:6px 0"><b>🔍 Analisis informasi:</b> ${s.n}</p>
-   <p style="margin:6px 0"><b>💡 Kesimpulan:</b> ${s.k}</p>
-   <small>Bandingkan dengan jawabanmu. Jika berbeda, tanyakan ke AI bagian mana yang perlu kamu tinjau kembali.</small></div>
+   <p style="margin:6px 0"><span class="tag i1">Indikator 1</span><b>🔢 Angka dan simbol:</b> ${s.a}</p>
+   <p style="margin:6px 0"><span class="tag i2">Indikator 2</span><b>🔍 Analisis informasi:</b> ${s.n}</p>
+   <p style="margin:6px 0"><span class="tag i3">Indikator 3</span><b>💡 Kesimpulan:</b> ${s.k}</p>
+   <small>Bandingkan dengan jawabanmu. Jika berbeda, tanyakan ke Gemini bagian mana yang perlu kamu tinjau kembali.</small></div>
  </div>`).join('');
 function bagian(i,j){return document.getElementById('a'+i+'_'+j).value.trim()}
 function lengkap(i){return [0,1,2].every(j=>bagian(i,j).length>=5)}
-function usaha(i){return '1) Angka dan simbol: '+bagian(i,0)+' | 2) Analisis informasi: '+bagian(i,1)+' | 3) Kesimpulan: '+bagian(i,2)}
 function lihatPemb(i){
   const m=document.getElementById('m'+i);
   if(!lengkap(i)){m.textContent='Isi dulu ketiga langkah (angka dan simbol, analisis informasi, kesimpulan) dengan caramu sendiri.';return}
@@ -332,79 +1179,154 @@ function lihatPemb(i){
 
 /* ===== PROMPT AI (SCAFFOLDING) ===== */
 const TOPIK={
- pengertian:{n:'Pengertian balok',f:'Balok dibatasi enam persegi panjang; sisi depan sama ukuran dengan belakang, kiri dengan kanan, atas dengan bawah (alas); balok diberi nama menurut titik sudutnya, misalnya ABCD.EFGH dengan ABCD sebagai alas dan EFGH sebagai bagian atas.'},
- unsur:{n:'Sisi, rusuk, dan titik sudut balok',f:'Balok punya 6 sisi (persegi panjang), 12 rusuk (4 rusuk panjang AB, DC, EF, HG; 4 rusuk lebar AD, BC, EH, FG; 4 rusuk tinggi atau rusuk tegak AE, BF, CG, DH), dan 8 titik sudut (titik temu antarrusuk; tiga rusuk bertemu di setiap titik sudut).'},
- istimewa:{n:'Diagonal sisi, diagonal ruang, dan bidang diagonal',f:'Diagonal sisi: garis bukan rusuk yang menghubungkan dua titik sudut dalam satu sisi, contoh BG (12 buah). Diagonal ruang: garis bukan rusuk yang menghubungkan dua titik sudut yang berhadapan, pada sisi yang berbeda, contoh EC (4 buah). Bidang diagonal: persegi panjang yang melalui dua rusuk yang berhadapan, contoh DBFH, yang memuat dua diagonal sisi dan dua diagonal ruang (6 buah).'},
+ pengertian:{n:'Pengertian balok',f:'Balok dibatasi enam persegi panjang; sisi depan sama ukuran dengan belakang, kiri dengan kanan, atas dengan bawah (alas), sehingga ada tiga pasang sisi yang sama ukuran. Balok diberi nama menurut titik sudutnya, misalnya ABCD.EFGH dengan ABCD sebagai alas dan EFGH sebagai bagian atas. Enam sisinya: depan ABFE, belakang DCGH, kiri DAEH, kanan CBFG, atas EFGH, bawah/alas ABCD.'},
+ unsur:{n:'Sisi, rusuk, dan titik sudut balok',f:'Balok punya 6 sisi (persegi panjang), 12 rusuk (4 rusuk panjang AB, DC, EF, HG; 4 rusuk lebar AD, BC, EH, FG; 4 rusuk tinggi atau rusuk tegak AE, BF, CG, DH), dan 8 titik sudut (titik temu antarrusuk; tiga rusuk bertemu di setiap titik sudut). Panjang kawat kerangka balok = 4(p + l + t).'},
+ istimewa:{n:'Diagonal sisi, diagonal ruang, dan bidang diagonal',f:'Diagonal sisi: garis bukan rusuk yang menghubungkan dua titik sudut dalam satu sisi, contoh BG (12 buah, tiap sisi punya 2). Diagonal ruang: garis bukan rusuk yang menghubungkan dua titik sudut yang berhadapan, pada sisi yang berbeda, contoh EC (4 buah: AG, BH, CE, DF). Bidang diagonal: persegi panjang yang melalui dua rusuk yang berhadapan, contoh DBFH, yang memuat dua diagonal sisi dan dua diagonal ruang (6 buah). Tiap bidang diagonal memuat 2 diagonal ruang dan tiap diagonal ruang ada pada 3 bidang diagonal, sehingga 6 × 2 ÷ 3 = 4.'},
  jaring:{n:'Jaring-jaring balok',f:'Jaring-jaring adalah rangkaian persegi panjang hasil membuka balok yang dapat dilipat kembali menjadi balok (enam persegi panjang, tiga pasang sama ukuran; kotak tanpa tutup lima persegi panjang). Tidak semua rangkaian enam persegi panjang adalah jaring-jaring balok. Cara memeriksa: beri nama persegi panjang dengan huruf titik sudut, mulai dari alas ABCD; jika ada persegi panjang yang hanya bisa diberi nama yang sama dengan persegi panjang lain, rangkaian itu bukan jaring-jaring balok.'},
- luas:{n:'Luas permukaan balok',f:'Luas permukaan balok = jumlah luas jaring-jaringnya = 2(p×l + p×t + l×t). Contoh balok 5×4×3 cm: L = 40 + 30 + 24 = 94 cm².'},
- volume:{n:'Volume balok',f:'Volume balok = panjang × lebar × tinggi (banyak kubus satuan pengisi balok: satu lapis berisi p×l kubus satuan, sebanyak t lapis). 1 liter = 1.000 cm³. Contoh balok 8×4×2 cm: V = 64 cm³.'},
- dunia:{n:'Penerapan balok dalam kehidupan sehari-hari',f:'Luas permukaan dipakai untuk memperkirakan bahan (cat, kertas), volume untuk kapasitas isi, dengan rumus balok dan konversi satuan.'}
+ luas:{n:'Luas permukaan balok',f:'Luas permukaan balok = jumlah luas jaring-jaringnya = 2(p×l + p×t + l×t), karena ada tiga pasang persegi panjang yang sama ukuran. Contoh balok 5×4×3 cm: L = 40 + 30 + 24 = 94 cm². Jika p = l = t = s, rumus menjadi 6 × s × s (kubus). Konversi luas: 1 m² = 10.000 cm², 1 dm² = 100 cm². Jika semua ukuran menjadi k kali, luas permukaan menjadi k² kali.'},
+ volume:{n:'Volume balok',f:'Volume balok = panjang × lebar × tinggi (banyak kubus satuan pengisi balok: satu lapis berisi p×l kubus satuan, sebanyak t lapis). Kubus satuan rusuk 1 cm bervolume 1 cm³. 1 liter = 1.000 cm³. Contoh balok 8×4×2 cm: V = 64 cm³. Jika semua ukuran menjadi k kali, volume menjadi k³ kali.'},
+ dunia:{n:'Penerapan balok dalam kehidupan sehari-hari',f:'Luas permukaan dipakai untuk memperkirakan bahan (cat, kertas), volume untuk kapasitas isi, dengan rumus balok dan konversi satuan. Hasil hitungan ditafsirkan untuk memprediksi dan mengambil keputusan.'}
 };
-let ctx=null;
+/* ===== AI TUTOR: SCAFFOLDING 4 LEVEL ===== */
+const LEVEL={
+ 1:{n:'1 · Petunjuk awal',d:'Satu petunjuk sederhana. Tidak ada cara penyelesaian.',
+    lm:'Bagian mana yang belum kamu pahami? (istilah, kalimat, atau simbol)',
+    ls:'Bagian mana yang membuatmu bingung?',
+    r:'Berikan SATU petunjuk awal yang sederhana (maksimal 3 kalimat) berupa contoh benda sehari-hari atau gambaran visual. Jangan tunjukkan cara penyelesaian, jangan tuliskan rumus lengkap, dan jangan sebut hasil. Akhiri dengan satu pertanyaan singkat.'},
+ 2:{n:'2 · Pertanyaan pengarah',d:'AI bertanya agar kamu menghubungkan informasi dan konsep.',
+    lm:'Bagian mana yang belum kamu pahami? (istilah, kalimat, atau simbol)',
+    ls:'Bagian mana yang ingin kamu pahami lebih dulu?',
+    r:'Ajukan 2 sampai 3 pertanyaan pengarah, bukan penjelasan. Pertanyaan membantuku menyebutkan (a) apa yang diketahui, (b) apa yang ditanyakan, dan (c) konsep atau rumus apa yang berkaitan. Jangan menjawab pertanyaanmu sendiri. Tunggu jawabanku.'},
+ 3:{n:'3 · Langkah penyelesaian',d:'Dipandu satu langkah demi satu langkah, kamu yang menghitung.',
+    lm:'Bagian mana yang ingin kamu kerjakan langkah demi langkah?',
+    ls:'Pada langkah mana kamu macet?',
+    r:'Pandu aku langkah demi langkah dengan SATU langkah per balasan. Setiap langkah berupa instruksi singkat atau pertanyaan yang kukerjakan sendiri. Jangan menghitung untukku dan jangan menyebut hasil akhir. Setelah aku menjawab satu langkah, nilai jawabanku lalu lanjut ke langkah berikutnya.'},
+ 4:{n:'4 · Umpan balik',d:'AI memeriksa penjelasan atau pekerjaanmu, lalu kamu coba lagi.',
+    lm:'Tuliskan penjelasanmu sendiri tentang bagian ini agar AI dapat memeriksanya:',
+    ls:'Bagian pekerjaan mana yang ingin kamu periksa?',
+    r:'Periksa penalaran dan pekerjaanku. Sebutkan dulu bagian yang sudah tepat. Untuk bagian yang keliru atau kurang, tunjukkan letaknya dan jenis kesalahannya (konsep, rumus, hitungan, atau satuan) tanpa menuliskan jawaban yang benar. Beri aku kesempatan memperbaiki dan mencoba lagi. Jika semua sudah benar, bimbing aku menyimpulkan dengan kalimatku sendiri.'}
+};
+const FAKTA_HITUNG='Balok: L = 2(p×l + p×t + l×t); V = p × l × t; kerangka K = 4(p + l + t). Kubus adalah balok dengan p = l = t = s. Konversi: 1 m = 100 cm; 1 m² = 10.000 cm²; 1 dm² = 100 cm²; 1 liter = 1.000 cm³ = 1 dm³; 1 m³ = 1.000 liter. Jika semua ukuran menjadi k kali, luas permukaan menjadi k² kali dan volume menjadi k³ kali.';
+let ctx=null,lv=1;
+
+function pilihLevel(n){
+  lv=n;
+  document.querySelectorAll('#aiLevel button').forEach(b=>{
+    const on=+b.dataset.l===n;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on);
+  });
+  document.getElementById('aiLevelD').textContent=LEVEL[n].d;
+  if(ctx)document.getElementById('aiLabel').textContent=ctx.mode==='materi'?LEVEL[n].lm:LEVEL[n].ls;
+}
+
 function bukaAI(mode,k){
   if(mode==='latihan'&&!lengkap(k)){
-    document.getElementById('m'+k).textContent='Isi dulu ketiga langkah dengan caramu sendiri, baru konsultasikan dengan AI.';return;
+    document.getElementById('m'+k).textContent='Isi dulu ketiga langkah dengan caramu sendiri, baru tanyakan ke Gemini.';return;
   }
   ctx={mode,k};
   document.getElementById('aiInput').value='';
   document.getElementById('aiKirim').disabled=true;
   document.getElementById('aiInfo').textContent='';
+  document.getElementById('aiPromptBox').hidden=true;
+  document.getElementById('aiLevel').innerHTML=[1,2,3,4].map(n=>
+    '<button type="button" data-l="'+n+'" onclick="pilihLevel('+n+')">Level '+LEVEL[n].n+'</button>').join('');
   if(mode==='materi'){
-    document.getElementById('aiJudul').textContent='Tanya GeoSMART AI: '+TOPIK[k].n;
-    document.getElementById('aiKonteks').textContent='Baca dulu bagian materi ini. Lalu sebutkan bagian yang belum kamu pahami agar AI bisa membantu tepat sasaran.';
-    document.getElementById('aiLabel').textContent='Bagian mana yang belum kamu pahami? (istilah, kalimat, atau simbol)';
+    document.getElementById('aiJudul').textContent='Tanya Gemini: '+TOPIK[k].n;
+    document.getElementById('aiKonteks').textContent='Baca dulu bagian materi ini. AI tidak langsung menjelaskan semuanya, tetapi membimbingmu lewat petunjuk dan pertanyaan.';
   }else{
-    document.getElementById('aiJudul').textContent='Konsultasi Soal: '+SOAL[k].j;
-    document.getElementById('aiKonteks').textContent='Penyelesaianmu sudah disertakan di prompt. AI akan memberi petunjuk, bukan jawaban akhir.';
-    document.getElementById('aiLabel').textContent='Bagian mana yang membuatmu ragu atau ingin kamu cek?';
+    document.getElementById('aiJudul').textContent='Tanya Gemini: soal '+SOAL[k].j;
+    document.getElementById('aiKonteks').textContent='Penyelesaianmu sudah disertakan di prompt. AI memberi petunjuk, bukan jawaban akhir. Jika macet, naikkan levelnya.';
   }
+  pilihLevel(mode==='latihan'?4:1);
   document.getElementById('aiDlg').showModal();
 }
 function cekInput(){document.getElementById('aiKirim').disabled=document.getElementById('aiInput').value.trim().length<8}
+function teksBersih(h){
+  return h.replace(/<\/tr>/g,' ; ').replace(/<\/t[hd]>/g,' | ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function aturanUmum(){
+  return `Aturan wajib:
+- Gunakan bahasa Indonesia yang ramah dan mudah dipahami siswa kelas IX SMP. Kalimat pendek.
+- Jangan memberikan jawaban akhir pada tahap awal. Jika aku meminta jawaban langsung, termasuk dengan alasan "sudah mau dikumpulkan", tetap arahkan dengan petunjuk sesuai level.
+- Jawaban harus sesuai konsep matematika. Jangan mengarang konsep atau rumus. Gunakan hanya fakta acuan di atas. Jika tidak yakin, katakan terus terang.
+- Jika pertanyaanku tidak berkaitan dengan matematika atau materi balok GeoSMART, arahkan kembali dengan sopan ke materi.
+- Jangan meminta atau menyimpan data pribadi (nama lengkap, alamat, sekolah, nomor telepon). Jika aku menuliskannya, ingatkan aku untuk tidak membagikannya.
+- Tulis satu balasan pendek per giliran, lalu tunggu jawabanku. Jika aku menulis "tidak mengerti" atau masih salah setelah dibantu, jelaskan dengan cara atau contoh berbeda dan naikkan bantuan satu level (Level 1 petunjuk awal, Level 2 pertanyaan pengarah, Level 3 langkah penyelesaian, Level 4 umpan balik).`;
+}
+
 function susunPrompt(tanya){
-  const umum='Gunakan bahasa Indonesia yang ramah dan sederhana untuk siswa kelas IX SMP. Jangan meminta atau menuliskan data pribadi. Jika aku menulis “tidak mengerti”, jelaskan ulang dengan cara atau contoh yang berbeda.';
+  const L=LEVEL[lv];
   if(ctx.mode==='materi'){
     const t=TOPIK[ctx.k];
-    return `Kamu adalah AI guru GeoSMART untuk siswa kelas IX SMP. Topik: ${t.n}.
+    return `Kamu adalah tutor AI GeoSMART untuk siswa kelas IX SMP. Kamu mendampingi dengan pendekatan scaffolding: membimbing, bukan menjawab.
+Topik: ${t.n}.
 Fakta acuan dari buku (jangan menyimpang): ${t.f}
 
-Aturan:
-1. Jangan langsung menjelaskan seluruh materi. Mulai dengan satu pertanyaan pemantik untuk memeriksa pemahamanku.
-2. Jelaskan hanya bagian yang aku sebut belum paham, dengan contoh benda sehari-hari.
-3. Setelah menjelaskan, akhiri dengan satu pertanyaan untuk kujawab sendiri, dan jangan memberikan jawabannya.
-4. ${umum}
+Tingkat bantuan yang kupilih: Level ${L.n}.
+Instruksi level: ${L.r}
 
-Bagian yang belum kupahami setelah membaca materi: ${tanya}`;
+${aturanUmum()}
+
+${lv===4?'Penjelasanku sendiri (mohon diperiksa)':'Bagian yang belum kupahami setelah membaca materi'}: ${tanya}`;
   }
   const s=SOAL[ctx.k];
-  return `Kamu adalah AI guru GeoSMART untuk siswa kelas IX SMP. Tugasmu hanya memberi petunjuk (clue) bertahap pada soal numerasi tentang ${s.f.toLowerCase()} balok.
+  return `Kamu adalah tutor AI GeoSMART untuk siswa kelas IX SMP. Kamu mendampingi dengan pendekatan scaffolding pada soal numerasi tentang ${s.f.toLowerCase()} balok. Tugasmu membimbing proses berpikirku, bukan memberi jawaban.
 
-Soal: ${s.t}
+Fakta acuan: ${FAKTA_HITUNG}
+
+Soal (level C${s.c}): ${teksBersih(s.t)}
 
 Pekerjaan yang sudah kukerjakan sendiri:
-1) Angka dan simbol: ${bagian(ctx.k,0)}
-2) Analisis informasi: ${bagian(ctx.k,1)}
-3) Kesimpulan: ${bagian(ctx.k,2)}
+1) Angka dan simbol (Indikator 1): ${bagian(ctx.k,0)}
+2) Analisis informasi (Indikator 2): ${bagian(ctx.k,1)}
+3) Kesimpulan, prediksi, atau keputusan (Indikator 3): ${bagian(ctx.k,2)}
 
 Yang ingin kucek atau kutanyakan: ${tanya}
 
-Aturan:
-1. Jangan memberikan jawaban akhir secara langsung. Jika aku memintanya, termasuk beserta langkah penyelesaian, tetap arahkan dengan petunjuk.
-2. Periksa ketiga bagian pekerjaanku satu per satu. Sebutkan bagian yang sudah tepat, dan arahkan bagian yang perlu kutinjau tanpa menyebutkan hasil akhirnya.
-3. Angka dan simbol: tanyakan rumus apa yang kupakai dan mengapa, lalu minta aku menjelaskannya.
-4. Analisis informasi: tanyakan informasi mana yang perlu dipakai, mana yang tidak, dan apakah ada satuan yang harus disamakan.
-5. Kesimpulan: tanyakan apakah hasilku masuk akal dalam konteks soal (satuan, pembulatan, atau perbandingan).
-6. Beri satu petunjuk per balasan, lalu tunggu jawabanku.
-7. ${umum}`;
+Tingkat bantuan yang kupilih: Level ${L.n}.
+Instruksi level: ${L.r}
+
+Panduan tambahan menurut tahap numerasi:
+- Angka dan simbol: tanyakan rumus apa yang kupakai dan mengapa.
+- Analisis informasi: bantu aku menyebutkan informasi yang diketahui dan ditanyakan, mana yang perlu dipakai atau tidak, serta satuan yang harus disamakan.
+- Kesimpulan: tanyakan apakah hasilku masuk akal dalam konteks soal (satuan, pembulatan, perbandingan, pilihan) dan minta alasan matematisnya.
+
+${aturanUmum()}`;
 }
+
+function salinUlang(){
+  const ta=document.getElementById('aiPrompt'),i=document.getElementById('aiInfo');
+  const ok=()=>{i.style.color='#059669';i.textContent='Prompt tersalin.'};
+  const gagal=()=>{i.style.color='#dc2626';i.textContent='Gagal menyalin otomatis. Blok teks prompt di bawah lalu salin secara manual.'};
+  ta.select();
+  (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject())
+    .then(ok).catch(()=>{try{document.execCommand('copy')?ok():gagal()}catch(e){gagal()}});
+}
+
 function kirimAI(){
-  const p=susunPrompt(document.getElementById('aiInput').value.trim());
-  navigator.clipboard.writeText(p).catch(()=>{});
+  const i=document.getElementById('aiInfo'),
+        box=document.getElementById('aiPromptBox'),
+        ta=document.getElementById('aiPrompt');
+  let p;
+  try{p=susunPrompt(document.getElementById('aiInput').value.trim())}
+  catch(e){i.style.color='#dc2626';i.textContent='Prompt gagal disusun. Muat ulang halaman, lalu coba lagi.';return}
+  ta.value=p;box.hidden=false;
+  if(navigator.clipboard){navigator.clipboard.writeText(p).catch(()=>{})}
   const hp=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  window.open(hp?'https://gemini.google.com':'https://gemini.google.com/app?q='+encodeURIComponent(p),'_blank');
-  const i=document.getElementById('aiInfo');
-  i.style.color='#059669';
-  i.textContent=hp?'✅ Prompt sudah disalin. Di Gemini, tekan lama kolom pesan lalu pilih Tempel.':'✅ Prompt tersalin. Jika kolom Gemini masih kosong, tempel dengan Ctrl+V.';
+  const url='https://gemini.google.com/app?q='+encodeURIComponent(p);
+  const panjang=hp||url.length>7000; // di HP atau URL terlalu panjang: siswa menempel prompt
+  const w=window.open(panjang?'https://gemini.google.com/app':url,'_blank');
+  if(!w){
+    i.style.color='#dc2626';
+    i.textContent='Pop-up diblokir browser. Izinkan pop-up, atau salin prompt di bawah lalu buka gemini.google.com sendiri.';
+  }else{
+    i.style.color='#059669';
+    i.textContent=panjang
+      ?'Prompt tersalin. Di Gemini, tekan lama kolom pesan lalu pilih Tempel.'
+      :'Prompt tersalin. Jika kolom Gemini masih kosong atau layanan sedang gangguan, tempel prompt (Ctrl+V di komputer, atau tekan lama lalu Tempel di HP) di gemini.google.com.';
+  }
 }
 </script>
 </body>

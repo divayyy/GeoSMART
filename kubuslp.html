@@ -366,7 +366,19 @@
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; animation: none !important; }
         }
-    </style>
+
+/* tujuan & capaian pembelajaran (revisi) */
+.modal-body .sub-judul{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:1.05rem;font-weight:800;color:#0b2a5b}
+.modal-body .sub-judul:first-child{margin-top:2px}
+.modal-body .sub-huruf{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0b2a5b;color:#fff;font-size:.85rem;flex-shrink:0}
+.modal-body .sumber{display:block;margin-top:8px;color:#64748b;font-size:.8rem;line-height:1.4}
+.modal-body .capai-wrap{overflow-x:auto;border:1px solid #bfdbfe;border-radius:12px}
+.modal-body .capai-tabel{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.4}
+.modal-body .capai-tabel th{background:#eff6ff;color:#0b2a5b;text-align:left;padding:8px 10px;white-space:nowrap}
+.modal-body .capai-tabel td{padding:8px 10px;border-top:1px solid #bfdbfe;vertical-align:top}
+.modal-body .capai-tabel td:first-child{font-weight:700;white-space:nowrap}
+.modal-body .pend{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;font-size:.7rem;font-weight:700;vertical-align:middle;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -460,7 +472,7 @@
 <dialog class="modal-tujuan" id="modalTujuan" aria-labelledby="judulTujuan">
     <div class="modal-head">
         <div>
-            <h2 id="judulTujuan">Tujuan Pembelajaran</h2>
+            <h2 id="judulTujuan">Tujuan &amp; Capaian Pembelajaran</h2>
             <p>Bangun Ruang Kubus &middot; Fase D, Kelas IX</p>
         </div>
         <button type="button" class="modal-close" id="btnTutupTujuan" aria-label="Tutup">
@@ -469,62 +481,80 @@
     </div>
 
     <div class="modal-body">
-        <div class="cp-box">
-            <strong>Capaian Pembelajaran (Fase D)</strong>
-            <ul>
-                <li>Geometri: membuat jaring-jaring bangun ruang dan membuat bangun ruang dari jaring-jaringnya.</li>
-                <li>Pengukuran: menjelaskan cara menentukan luas permukaan dan volume bangun ruang serta menyelesaikan masalah yang terkait.</li>
-            </ul>
-            <small>Tujuan di bawah mengacu pada buku Matematika SMP/MTs Kelas IX, Bab 3 Bangun Ruang.</small>
-        </div>
+        <h3 class="sub-judul"><span class="sub-huruf">A</span> Tujuan Pembelajaran (TP)</h3>
         <p class="intro">Setelah belajar dengan GeoSMART, kamu diharapkan mampu:</p>
         <ul class="tujuan-list">
             <li>
                 <span class="ikon"><i class="fa-solid fa-cube"></i></span>
                 <div>
-                    <strong>Menjelaskan ciri-ciri kubus</strong>
-                    Menyebutkan dan menunjuk sisi (6), rusuk (12), dan titik sudut (8) pada kubus, serta menjelaskan bahwa semua sisinya berbentuk persegi yang sama besar dan semua rusuknya sama panjang.
+                    <strong>TP 1. Menjelaskan pengertian dan unsur-unsur kubus <span class="pend">pendukung CP</span></strong>
+                    Menjelaskan kubus sebagai balok khusus yang semua sisinya persegi dengan ukuran sama, serta menyebutkan dan menunjuk sisi (6), rusuk (12), dan titik sudut (8).
                 </div>
             </li>
             <li>
                 <span class="ikon"><i class="fa-solid fa-draw-polygon"></i></span>
                 <div>
-                    <strong>Menjelaskan garis dan bidang istimewa</strong>
+                    <strong>TP 2. Menjelaskan garis dan bidang istimewa <span class="pend">pendukung CP</span></strong>
                     Mengenali diagonal sisi, diagonal ruang, dan bidang diagonal pada kubus.
                 </div>
             </li>
             <li>
                 <span class="ikon"><i class="fa-solid fa-shapes"></i></span>
                 <div>
-                    <strong>Menjelaskan bentuk jaring-jaring kubus dan membuat kubus dari jaring-jaringnya</strong>
-                    Menentukan apakah suatu rangkaian enam persegi dapat dilipat menjadi kubus, lalu menamai titik sudutnya.
+                    <strong>TP 3. Menjelaskan bentuk jaring-jaring kubus dan membuat kubus dari jaring-jaringnya</strong>
+                    Menentukan apakah suatu rangkaian persegi dapat dilipat menjadi kubus, lalu menamai titik sudutnya.
                 </div>
             </li>
             <li>
                 <span class="ikon"><i class="fa-solid fa-vector-square"></i></span>
                 <div>
-                    <strong>Menentukan rumus luas permukaan kubus</strong>
-                    Menurunkan L = 6 &times; s&sup2; dari jumlah luas keenam persegi pada jaring-jaring kubus.
+                    <strong>TP 4. Menentukan rumus luas permukaan kubus</strong>
+                    Menurunkan L = 6 &times; s &times; s dari jumlah luas enam persegi pada jaring-jaring kubus.
                 </div>
             </li>
             <li>
                 <span class="ikon"><i class="fa-solid fa-calculator"></i></span>
                 <div>
-                    <strong>Menentukan rumus volume kubus</strong>
-                    Menunjukkan bahwa V = s &times; s &times; s = s&sup3; melalui susunan kubus satuan.
+                    <strong>TP 5. Menentukan rumus volume kubus</strong>
+                    Menunjukkan bahwa V = s &times; s &times; s melalui susunan kubus satuan.
                 </div>
             </li>
             <li>
                 <span class="ikon"><i class="fa-solid fa-lightbulb"></i></span>
                 <div>
-                    <strong>Menyelesaikan masalah kontekstual luas permukaan dan volume kubus</strong>
-                    Menggunakan angka dan simbol, menganalisis informasi, dan menarik kesimpulan pada masalah luas permukaan dan volume kubus dalam kehidupan sehari-hari, termasuk konversi satuan.
+                    <strong>TP 6. Menyelesaikan masalah kontekstual luas permukaan dan volume kubus</strong>
+                    Menggunakan angka dan simbol, menganalisis informasi (teks, gambar, tabel), dan menafsirkan hasil untuk memprediksi dan mengambil keputusan pada masalah luas permukaan dan volume kubus dalam kehidupan sehari-hari, termasuk konversi satuan.
                 </div>
             </li>
         </ul>
+        <small class="sumber">Tujuan diadaptasi dari buku Matematika untuk SMP/MTs Kelas IX (Budhi dkk., 2025), Bab 3 Bangun Ruang.</small>
+
+        <h3 class="sub-judul"><span class="sub-huruf">B</span> Capaian Pembelajaran (CP) Fase D</h3>
+        <div class="cp-box">
+            <ul>
+                <li><b>Geometri:</b> membuat jaring-jaring bangun ruang dan membuat bangun ruang dari jaring-jaringnya.</li>
+                <li><b>Pengukuran:</b> menjelaskan cara menentukan luas permukaan dan volume bangun ruang serta menyelesaikan masalah yang terkait.</li>
+            </ul>
+            <p style="margin:6px 0">Kubus adalah balok khusus, dan balok merupakan prisma dengan alas segi empat, sehingga kubus termasuk bangun ruang yang dimaksud pada capaian ini. TP 3 sampai TP 6 mencapainya secara langsung, sedangkan TP 1 dan TP 2 menjadi pengetahuan pendukung.</p>
+            <small class="sumber">Sumber: Panduan Mata Pelajaran Matematika Fase D (Setiyani dkk., 2025). Halaman ini membahas bangun ruang kubus sebagai bagian dari capaian tersebut.</small>
+        </div>
+
+        <h3 class="sub-judul"><span class="sub-huruf">C</span> Ketercapaian TP</h3>
+        <p class="intro">Setiap tujuan dapat kamu capai melalui bagian berikut pada halaman Materi &amp; Eksplorasi:</p>
+        <div class="capai-wrap"><table class="capai-tabel">
+            <thead><tr><th>TP</th><th>Isi tujuan</th><th>Bagian GeoSMART</th></tr></thead>
+            <tbody><tr><td>TP 1</td><td>Pengertian dan unsur kubus</td><td>Pengertian; Nama Bagian-bagian Kubus; Eksplorasi Unsur &amp; Jaring-jaring (Sisi, Rusuk, Titik Sudut); Latihan Pemahaman Konsep</td></tr><tr><td>TP 2</td><td>Garis dan bidang istimewa</td><td>Garis dan Bidang Istimewa; Eksplorasi (Diagonal Sisi, Diagonal Ruang, Bidang Diagonal); Latihan Pemahaman Konsep</td></tr><tr><td>TP 3</td><td>Jaring-jaring kubus</td><td>Jaring-jaring Kubus; Ayo Membuat Jaring-jaring Kubus (Kegiatan 1 dan 2, termasuk menamai titik sudut); Eksplorasi (Jaring-jaring); Latihan Pemahaman Konsep</td></tr><tr><td>TP 4</td><td>Rumus luas permukaan</td><td>Luas Permukaan dan Volume (bagian Luas Permukaan); Kegiatan 3 Menurunkan Rumus Luas Permukaan; Latihan Pemahaman Konsep</td></tr><tr><td>TP 5</td><td>Rumus volume</td><td>Luas Permukaan dan Volume (bagian Volume); Kegiatan 4 Menyusun Kubus Satuan; Latihan Pemahaman Konsep</td></tr><tr><td>TP 6</td><td>Masalah kontekstual</td><td>Numerasi: Baca Tabel, Bandingkan, dan Putuskan (Kegiatan 5 dan 6); Kubus di Sekitar Kita; Latihan Mandiri Numerasi Geometri</td></tr></tbody>
+        </table></div>
+
+        <h3 class="sub-judul"><span class="sub-huruf">D</span> Tiga Indikator Numerasi yang Dilatihkan</h3>
+        <ul class="tujuan-list">
+            <li><span class="ikon"><i class="fa-solid fa-hashtag"></i></span><div><strong>Indikator 1. Menggunakan angka dan simbol matematika</strong>Mengidentifikasi informasi numerik, memakai ukuran panjang, luas, dan volume, menyusun model matematika, lalu menghitung dengan satuan yang benar.</div></li>
+            <li><span class="ikon"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div><strong>Indikator 2. Menganalisis informasi dalam berbagai bentuk</strong>Membaca gambar, model 3D, dan tabel ukuran kubus, serta menghubungkan informasi visual dengan data numerik.</div></li>
+            <li><span class="ikon"><i class="fa-solid fa-flag-checkered"></i></span><div><strong>Indikator 3. Menafsirkan hasil untuk memprediksi dan mengambil keputusan</strong>Menafsirkan hasil hitung, menganalisis pengaruh perubahan ukuran, membandingkan alternatif, dan memberi alasan matematis.</div></li>
+        </ul>
     </div>
 
-    <div class="modal-foot">
+        <div class="modal-foot">
         <a href="kubussslp.html" class="btn-mulai">
             Mulai Eksplorasi <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
         </a>
