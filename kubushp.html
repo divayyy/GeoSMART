@@ -149,6 +149,17 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 .kes{background:#ecfdf5;border:2px solid #10b981;border-radius:14px;padding:12px 18px;margin-top:14px}
 .why{background:#faf5ff;border-left:5px solid #7c3aed;border-radius:10px;padding:12px 16px;margin-top:12px}
 
+/* warna per penggeser + sorot angka berubah */
+label[for=vsS],label[for=nmS],#vsNilai,#nmSv{color:#2563eb}
+label[for=nmK],#nmKv{color:#dc2626}
+label[for=vsS],label[for=nmS]{border-bottom:3px solid #2563eb}
+label[for=nmK]{border-bottom:3px solid #dc2626}
+#vsS,#nmS{accent-color:#2563eb}
+#nmK{accent-color:#dc2626}
+.ubah{background:#fef08a;box-shadow:0 0 0 2px #facc15;border-radius:4px;padding:0 4px;font-weight:800}
+.legend-warna{font-size:.88rem;color:#475569;margin:0 0 10px}
+.legend-warna b{font-weight:800}
+
 /* numerasi (tiga indikator) */
 .ind-card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:16px}
 .ind-card.c1{border-color:#93c5fd}.ind-card.c2{border-color:#86efac}.ind-card.c3{border-color:#d8b4fe}
@@ -473,7 +484,7 @@ dialog{width:calc(100% - 16px)}
 </div>
 
 <div class="section">
-  <h2><i class="fa-solid fa-square-root-variable"></i> Luas Permukaan dan Volume</h2>
+  <h2><i class="fa-solid fa-ruler-combined"></i> Luas Permukaan dan Volume</h2>
   <h3>Luas Permukaan <span class="tag tp">TP 4</span></h3>
   <p>Luas permukaan adalah jumlah luas seluruh sisi. Kubus memiliki 6 sisi berbentuk persegi yang sama besar. Jika kubus dibuka menjadi jaring-jaring, luas permukaannya sama dengan jumlah luas keenam persegi tersebut.</p>
 
@@ -588,6 +599,7 @@ dialog{width:calc(100% - 16px)}
       <li>Isi tabel: banyak kubus satuan pada satu lapis, banyak lapis, dan volume. Lalu tekan <b>Periksa</b>.</li>
     </ol></div>
   <div class="vs-box">
+    <p class="legend-warna"><b style="color:#2563eb">Rusuk (s)</b>. Angka yang <span class="ubah">bersorot kuning</span> berubah, dan warnanya sama dengan penggeser yang kamu geser.</p>
     <label for="vsS">Rusuk kubus: <b id="vsNilai">3</b> satuan</label><br>
     <input type="range" id="vsS" min="1" max="6" value="3">
     <div class="vs-grid" id="vsGrid" aria-hidden="true"></div>
@@ -645,6 +657,7 @@ dialog{width:calc(100% - 16px)}
   <div class="info"><span class="tag i2">Indikator 2</span><span class="tag i3">Indikator 3</span><b>Kegiatan 5 &ndash; Tabel ukuran kubus yang bisa diubah</b><br>
     Geser penggeser untuk memilih rusuk awal dan pembesarnya. Baca tabel yang muncul, lalu <b>tebak dulu</b> sebelum melihat hasilnya: jika rusuk dibuat <i>k</i> kali, luas permukaan dan volume menjadi berapa kali?</div>
   <div class="nm-box">
+    <p class="legend-warna"><b style="color:#2563eb">Rusuk awal (s)</b> · <b style="color:#dc2626">pembesar (k)</b>. Angka yang <span class="ubah">bersorot kuning</span> berubah, dan warnanya sama dengan penggeser yang kamu geser.</p>
     <div class="nm-ctrl">
       <div><label for="nmS">Rusuk awal: <b id="nmSv">2</b> cm</label><br><input type="range" id="nmS" min="1" max="10" value="2"></div>
       <div><label for="nmK">Rusuk diperbesar <b id="nmKv">3</b> kali</label><br><input type="range" id="nmK" min="1" max="5" value="3"></div>
@@ -915,16 +928,23 @@ function cekTabel(id){
   if(benar===n){r.className='res ok';r.textContent='✅ Semua benar! Perhatikan pola pada tabel, lalu tulis kesimpulanmu.'}
   else{r.className='res no';r.textContent='❌ '+benar+' dari '+n+' kotak benar. Periksa kotak berwarna merah, lalu coba lagi.'}
 }
+const WARNA={s:'#2563eb',k:'#dc2626'};
 (function(){
   const r=document.getElementById('vsS'),g=document.getElementById('vsGrid'),
         t=document.getElementById('vsTeks'),v=document.getElementById('vsNilai');
-  function u(){
+  let prev=null;
+  function u(e){
     const s=+r.value;
     v.textContent=s;
     g.style.gridTemplateColumns='repeat('+s+',22px)';
     g.innerHTML='<span></span>'.repeat(s*s);
+    const now={s:s,ss:s*s};
+    const m=e&&e.target?'s':null;
+    const w=(key,txt)=>(m&&prev&&now[key]!==prev[key])
+      ?'<span class="ubah" style="color:'+WARNA.s+'">'+txt+'</span>':txt;
     t.className='res';
-    t.textContent='Satu lapis berisi '+s+' × '+s+' = '+(s*s)+' kubus satuan. Ada '+s+' lapis seperti ini.';
+    t.innerHTML='Satu lapis berisi '+w('s',s)+' × '+w('s',s)+' = '+w('ss',s*s)+' kubus satuan. Ada '+w('s',s)+' lapis seperti ini.';
+    prev=now;
   }
   r.addEventListener('input',u);u();
 })();
@@ -935,16 +955,23 @@ function cekTabel(id){
         vs=document.getElementById('nmSv'),vk=document.getElementById('nmKv'),
         tb=document.getElementById('nmTabel'),tx=document.getElementById('nmTeks');
   const fmt=n=>n.toLocaleString('id-ID');
-  function u(){
+  const M={nmS:'s',nmK:'k'};
+  let prev=null;
+  function u(e){
     const s=+rs.value,k=+rk.value,s2=s*k;
     vs.textContent=s;vk.textContent=k;
     const L1=6*s*s,V1=s*s*s,L2=6*s2*s2,V2=s2*s2*s2;
+    const now={s:s,k:k,a1:s*s,L1:L1,V1:V1,s2:s2,a2:s2*s2,L2:L2,V2:V2,kk:k*k,rL:L2/L1,rV:V2/V1,kkk:k*k*k};
+    const m=e&&e.target?M[e.target.id]:null;
+    const w=(key,txt)=>(m&&prev&&now[key]!==prev[key])
+      ?'<span class="ubah" style="color:'+WARNA[m]+'">'+txt+'</span>':txt;
     tb.innerHTML='<table class="tb"><thead><tr><th>Kubus</th><th>Rusuk (cm)</th><th>Luas satu sisi (cm²)</th><th>Luas permukaan (cm²)</th><th>Volume (cm³)</th></tr></thead><tbody>'
-      +'<tr><td>Awal</td><td>'+s+'</td><td>'+fmt(s*s)+'</td><td>'+fmt(L1)+'</td><td>'+fmt(V1)+'</td></tr>'
-      +'<tr><td>Diperbesar</td><td class="sorot">'+s2+'</td><td>'+fmt(s2*s2)+'</td><td class="sorot">'+fmt(L2)+'</td><td class="sorot">'+fmt(V2)+'</td></tr>'
-      +'<tr><td>Perbandingan</td><td>× '+k+'</td><td>× '+(k*k)+'</td><td>× '+(L2/L1)+'</td><td>× '+(V2/V1)+'</td></tr></tbody></table>';
+      +'<tr><td>Awal</td><td>'+w('s',s)+'</td><td>'+w('a1',fmt(s*s))+'</td><td>'+w('L1',fmt(L1))+'</td><td>'+w('V1',fmt(V1))+'</td></tr>'
+      +'<tr><td>Diperbesar</td><td class="sorot">'+w('s2',s2)+'</td><td>'+w('a2',fmt(s2*s2))+'</td><td class="sorot">'+w('L2',fmt(L2))+'</td><td class="sorot">'+w('V2',fmt(V2))+'</td></tr>'
+      +'<tr><td>Perbandingan</td><td>× '+w('k',k)+'</td><td>× '+w('kk',k*k)+'</td><td>× '+w('rL',L2/L1)+'</td><td>× '+w('rV',V2/V1)+'</td></tr></tbody></table>';
     tx.className='res';
-    tx.textContent='Rusuk '+k+' kali → luas permukaan '+k+' × '+k+' = '+(k*k)+' kali, volume '+k+' × '+k+' × '+k+' = '+(k*k*k)+' kali.';
+    tx.innerHTML='Rusuk '+w('k',k)+' kali → luas permukaan '+w('k',k)+' × '+w('k',k)+' = '+w('kk',k*k)+' kali, volume '+w('k',k)+' × '+w('k',k)+' × '+w('k',k)+' = '+w('kkk',k*k*k)+' kali.';
+    prev=now;
   }
   rs.addEventListener('input',u);rk.addEventListener('input',u);u();
 })();
